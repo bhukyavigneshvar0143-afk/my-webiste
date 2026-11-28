@@ -8,6 +8,17 @@
   var $ = function (s, c) { return (c || document).querySelector(s); };
   var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
   var clamp = function (v, a, b) { return Math.min(b, Math.max(a, v)); };
+  // Run a scroll handler at most once per frame (phones fire scroll far more often than they paint)
+  var rafThrottle = function (fn) {
+    var queued = false;
+    return function () {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(function () { queued = false; fn(); });
+    };
+  };
+  window.UDA = window.UDA || {};
+  window.UDA.rafThrottle = rafThrottle;
 
   root.classList.add('js');
   if (!hasGsap) root.classList.add('no-gsap');
@@ -20,8 +31,15 @@
 
   /* ---------- Smooth scroll (Lenis) synced with ScrollTrigger ---------- */
   var lenis = null;
-  if (hasGsap) gsap.registerPlugin(ScrollTrigger);
-  if (window.Lenis && !reduced) {
+  // Touch screens keep their native momentum scroll: smoothing it fights the finger and stutters on phones
+  var touch = window.matchMedia('(hover: none), (pointer: coarse)').matches;
+  if (touch) root.classList.add('touch');
+  if (hasGsap) {
+    gsap.registerPlugin(ScrollTrigger);
+    // The mobile address bar resizes the viewport while scrolling; don't re-measure every trigger (that causes jumps)
+    ScrollTrigger.config({ ignoreMobileResize: true });
+  }
+  if (window.Lenis && !reduced && !touch) {
     lenis = new Lenis({ lerp: 0.1 });
     window.UDA.lenis = lenis;
     if (hasGsap) {
@@ -65,7 +83,7 @@
     }
     lastY = y;
   };
-  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('scroll', rafThrottle(onScroll), { passive: true });
   onScroll();
   if (toTop) toTop.addEventListener('click', function () { scrollToTarget(0); });
 
@@ -87,7 +105,7 @@
     root.classList.add('theme-anim');
     if (light) root.setAttribute('data-theme', 'light'); else root.removeAttribute('data-theme');
     $$('.theme-toggle, .theme-switch').forEach(function (b) { b.setAttribute('aria-pressed', String(light)); });
-    try { localStorage.setItem('udaTheme', light ? 'light' : 'dark'); } catch (e) {}
+    try { sessionStorage.setItem('udaTheme', light ? 'light' : 'dark'); } catch (e) {}
     setTimeout(function () { root.classList.remove('theme-anim'); }, 500);
   };
   $$('.theme-toggle, .theme-switch').forEach(function (b) {
@@ -257,7 +275,7 @@
       var prog = clamp((window.innerHeight * 0.8 - r.top) / (r.height + window.innerHeight * 0.3), 0, 1);
       p.style.setProperty('--p', reduced ? 1 : prog.toFixed(3));
     };
-    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('scroll', rafThrottle(update), { passive: true });
     update();
   });
 
@@ -402,7 +420,7 @@
     }
   };
   if (!reduced && (parallaxEls.length || readBar)) {
-    window.addEventListener('scroll', function () { requestAnimationFrame(onParallax); }, { passive: true });
+    window.addEventListener('scroll', rafThrottle(onParallax), { passive: true });
     onParallax();
   }
 
@@ -414,7 +432,7 @@
       tl.style.setProperty('--p', reduced ? 1 : clamp((mark - r.top) / r.height, 0, 1).toFixed(3));
       items.forEach(function (it) { it.classList.toggle('on', reduced || it.getBoundingClientRect().top < mark); });
     };
-    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('scroll', rafThrottle(update), { passive: true });
     update();
   });
 
@@ -476,8 +494,19 @@
     var rowState = rows.map(function (row) {
       row.innerHTML += row.innerHTML;
       $$(':scope > *', row).slice(row.children.length / 2).forEach(function (c) { c.setAttribute('aria-hidden', 'true'); });
-      return { el: row, x: 0, sign: row.dataset.marquee === 'right' ? 1 : -1 };
+      return { el: row, x: 0, sign: row.dataset.marquee === 'right' ? 1 : -1, half: row.scrollWidth / 2, on: true };
     });
+    // Measure widths only on resize/load (reading scrollWidth every frame forced a layout and stuttered on phones)
+    var measure = function () { rowState.forEach(function (s) { s.half = s.el.scrollWidth / 2; }); };
+    window.addEventListener('resize', measure);
+    window.addEventListener('load', measure);
+    // Only animate rows that are on screen
+    if ('IntersectionObserver' in window) {
+      var mo = new IntersectionObserver(function (en) {
+        en.forEach(function (e) { rowState.forEach(function (s) { if (s.el === e.target) s.on = e.isIntersecting; }); });
+      }, { rootMargin: '100px 0px' });
+      rowState.forEach(function (s) { mo.observe(s.el); });
+    }
     window.addEventListener('scroll', function () {
       var dy = window.scrollY - lastSY; lastSY = window.scrollY;
       if (dy) dir = dy > 0 ? 1 : -1;
@@ -486,7 +515,8 @@
     (function tick() {
       boost *= 0.92;
       rowState.forEach(function (s) {
-        var half = s.el.scrollWidth / 2;
+        if (!s.on) return;
+        var half = s.half || (s.half = s.el.scrollWidth / 2);
         s.x += (0.6 + boost) * s.sign * dir;
         if (s.x <= -half) s.x += half;
         if (s.x > 0) s.x -= half;

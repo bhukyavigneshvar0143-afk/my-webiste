@@ -10,10 +10,10 @@
   <meta property="og:title" content="Careers | United Digital Agency">
   <meta property="og:description" content="Join United Digital Agency in Hyderabad across strategy, content, social, performance and freelance roles.">
   <meta property="og:image" content="https://uniteddigitalagency.in/assets/img/logo-circle.png">
-  <meta name="theme-color" content="#070409">
+  <meta name="theme-color" content="#faf6f9">
   <link rel="icon" type="image/png" href="assets/img/favicon.png">
   <link rel="apple-touch-icon" href="assets/img/logo-circle.png">
-  <script>try{if(localStorage.getItem('udaTheme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
+  <script>try{if((sessionStorage.getItem('udaTheme')||'light')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){document.documentElement.setAttribute('data-theme','light')}</script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -122,6 +122,40 @@
       </div>
     </section>
 
+    <!-- Careers: why join -->
+    <section class="sec sec-alt" aria-labelledby="join-title">
+      <div class="wrap why-split">
+        <div>
+          <span class="eyebrow">Why Join Us</span>
+          <h2 class="h2" id="join-title" data-split>Grow your craft <span class="script">with real work</span></h2>
+          <p class="lead reveal">At United Digital Agency you work on live brands, campaigns, and causes &mdash; not practice briefs. You see your ideas go out into the world and learn what moves people.</p>
+        </div>
+        <div class="gec-grid">
+          <div class="gec-card reveal" data-gec="0"><span class="gec-glow"></span><div class="gec-card-inner"><span class="gec-num">01</span><span class="gec-card-icon"><i class="fas fa-rocket"></i></span><h3>Real brands, real impact</h3><p>Work that clients and the public actually see, every week.</p></div></div>
+          <div class="gec-card reveal" data-gec="1" style="--d:.1s"><span class="gec-glow"></span><div class="gec-card-inner"><span class="gec-num">02</span><span class="gec-card-icon"><i class="fas fa-layer-group"></i></span><h3>Learn across disciplines</h3><p>Strategy, design, video, social, ads, and politics under one roof.</p></div></div>
+          <div class="gec-card reveal" data-gec="2" style="--d:.2s"><span class="gec-glow"></span><div class="gec-card-inner"><span class="gec-num">03</span><span class="gec-card-icon"><i class="fas fa-key"></i></span><h3>Ownership from day one</h3><p>Clear responsibilities and the trust to run with them.</p></div></div>
+          <div class="gec-card reveal" data-gec="3" style="--d:.3s"><span class="gec-glow"></span><div class="gec-card-inner"><span class="gec-num">04</span><span class="gec-card-icon"><i class="fas fa-wand-magic-sparkles"></i></span><h3>Creative freedom</h3><p>Room to try new ideas, with goals that keep them focused.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Careers: what we look for + how to apply -->
+    <section class="sec" aria-labelledby="apply-title">
+      <div class="wrap">
+        <div class="sec-head center">
+          <span class="eyebrow">How to Apply</span>
+          <h2 class="h2" id="apply-title" data-split>Three simple <span class="script">steps</span></h2>
+          <p class="lead reveal">We look for curiosity, ownership, strong craft, and clear communication &mdash; experience level matters less than how you think and work.</p>
+        </div>
+        <div class="process process-3">
+          <div class="process-line" aria-hidden="true"><i></i></div>
+          <div class="step reveal"><span class="step-node"><i class="fas fa-envelope"></i></span><b>Step 01</b><h3>Send your profile</h3><p>Email your CV and the area you are interested in to uniteddigitalagency08@gmail.com.</p></div>
+          <div class="step reveal" style="--d:.12s"><span class="step-node"><i class="fas fa-images"></i></span><b>Step 02</b><h3>Share your best work</h3><p>Add a portfolio, reel, writing samples, or links to campaigns you are proud of.</p></div>
+          <div class="step reveal" style="--d:.24s"><span class="step-node"><i class="fas fa-comments"></i></span><b>Step 03</b><h3>Talk to us</h3><p>If there is a fit, we will reach out to set up a conversation.</p></div>
+        </div>
+      </div>
+    </section>
+
     <section class="sec" aria-labelledby="cta-title" style="padding-top:0">
       <div class="wrap">
         <div class="cta-band reveal-scale">
@@ -199,9 +233,17 @@
     </div>
   </footer>
 
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
   <script src="assets/js/i18n-dict.js"></script>
   <script src="assets/js/i18n.js"></script>
   <script src="assets/js/site.js"></script>
+  <script src="assets/js/home.js"></script>
+  <script src="assets/js/tanjiro-kb.js"></script>
+  <script src="assets/js/tanjiro-kb-more.js"></script>
+  <script src="assets/js/tanjiro-kb-extra.js"></script>
+  <script src="assets/js/tanjiro-playbook.js"></script>
+  <script src="assets/js/tanjiro.js"></script>
 </body>
 </html>

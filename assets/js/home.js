@@ -50,7 +50,7 @@
   }
 
   /* ---------- 2. Rocket drifts up and away as the hero scrolls out ---------- */
-  if (hasGsap && !reduced) {
+  if (hasGsap && !reduced && $('.home-hero')) {
     gsap.to('.hero-rocket', { yPercent: -18, ease: 'none', scrollTrigger: { trigger: '.home-hero', start: 'top top', end: 'bottom top', scrub: true } });
     gsap.to('.hero-word', { yPercent: 30, opacity: 0.2, ease: 'none', scrollTrigger: { trigger: '.home-hero', start: 'top top', end: 'bottom top', scrub: true } });
   }
@@ -88,6 +88,7 @@
   PhoneArc.prototype = {
     settings: function () {
       var vw = window.innerWidth;
+      this.W = this.el.clientWidth; this.H = this.el.clientHeight; // measured once, not every frame
       this.count = vw < 768 ? 5 : 7;
       this.amp = vw < 768 ? 60 : vw <= 1200 ? 120 : 150;
       this.phones = this.all.slice(0, this.count);
@@ -97,22 +98,23 @@
     },
     // t: 0 = right edge, 1 = left edge, along an upward arc
     pos: function (t) {
-      var W = this.el.clientWidth, H = this.el.clientHeight;
+      var W = this.W, H = this.H;
       var x = W + 120 - t * (W + 240);
       var a = Math.max(0, Math.min(1, t)) * Math.PI;
       var y = H / 2 - Math.sin(a) * this.amp + this.amp * 0.35;
       return { x: x, y: y };
     },
-    depth: function (p, x) {
-      var W = this.el.clientWidth;
+    // Position with transforms only (no left/top), so every frame stays on the compositor — smooth on phones
+    depth: function (p, x, y) {
+      var W = this.W || this.el.clientWidth;
       var d = Math.min(Math.abs(x - W / 2) / (W / 2), 1);
       p.style.setProperty('--d', d.toFixed(3));
       p.style.setProperty('--b', Math.min(1, Math.max(0, (d - 0.05) * 8)).toFixed(3));
-      p.style.transform = 'translate(-50%, -50%) scale(' + (1 - d * 0.24).toFixed(3) + ')';
+      p.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0) translate(-50%, -50%) scale(' + (1 - d * 0.24).toFixed(3) + ')';
       p.style.zIndex = String(100 - Math.round(d * 50));
     },
     tFor: function (i, offset) { var n = this.count; return ((i + offset) % n) / (n - 1); },
-    set: function (p, c) { p.style.left = c.x + 'px'; p.style.top = c.y + 'px'; this.depth(p, c.x); },
+    set: function (p, c) { this.depth(p, c.x, c.y); },
     place: function (offset) {
       var self = this;
       this.phones.forEach(function (p, i) { p.style.opacity = 1; self.set(p, self.pos(self.tFor(i, offset))); });
@@ -222,8 +224,9 @@
     };
     if (iPrev) iPrev.addEventListener('click', function () { go(-1); });
     if (iNext) iNext.addEventListener('click', function () { go(1); });
-    window.addEventListener('scroll', syncArrows, { passive: true });
-    iTrack.addEventListener('scroll', syncArrows, { passive: true });
+    var syncLater = (window.UDA && window.UDA.rafThrottle) ? window.UDA.rafThrottle(syncArrows) : syncArrows;
+    window.addEventListener('scroll', syncLater, { passive: true });
+    iTrack.addEventListener('scroll', syncLater, { passive: true });
     window.addEventListener('resize', syncArrows);
     syncArrows();
   }
