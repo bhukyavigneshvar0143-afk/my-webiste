@@ -1327,3 +1327,6 @@ body { overflow-x: clip; }
 }
 .tj-steps { margin: 8px 0; padding-left: 20px; display: grid; gap: 4px; }
 .tj-steps li { padding-left: 2px; }
+
+/* Co-founder block: photo on the right on wide screens */
+@media (min-width: 901px) { .founder-rev { grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); } .founder-rev .founder-photo { order: 2; } }
