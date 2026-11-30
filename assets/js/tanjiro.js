@@ -190,8 +190,18 @@
   };
 
   /* ---------- Answering ---------- */
+  // Small talk ("how are you", "ok") is mostly common words the search ignores, so short messages are matched by pattern first
+  var smallTalk = function (text) {
+    var n = String(text).toLowerCase().replace(/[’]/g, "'").replace(/[^a-z0-9' ]+/g, ' ').replace(/\s+/g, ' ').trim();
+    if (!n || n.split(' ').length > 6) return null;
+    return KB.filter(function (e) { return e.re && e.re.test(n); })[0] || null;
+  };
+
   var answer = function (text) {
-    var res = search(text);
+    var st = smallTalk(text);
+    if (st) return botSay({ who: 'bot', text: st.a, links: st.l || [], chips: related(st), chipsLabel: related(st).length ? L.more : '' });
+    // Longer messages are real questions: don't let a greeting phrase inside them win
+    var res = search(text).filter(function (r) { return !r.e.re; });
     var best = res[0];
     // Detailed "how should a <business> use <channel> for <goal>..." questions: composed from the playbook dataset
     var pb = window.TanjiroPlaybook && window.TanjiroPlaybook.answer(text, best ? best.s : 0);
@@ -200,6 +210,12 @@
       var e = best.e;
       if (e.id === 'callback') return botSay({ who: 'bot', text: L.cbAsk, form: true });
       return botSay({ who: 'bot', text: e.a + (L.note && lang !== 'en' && !history.some(function (h) { return h.noted; }) ? '<br><small class="tj-note">' + L.note + '</small>' : ''), noted: lang !== 'en', links: e.l || [], chips: related(e), chipsLabel: related(e).length ? L.more : '' });
+    }
+    // Any other marketing question: a composed plan, plus close FAQ matches as follow-ups
+    var gen = window.TanjiroPlaybook && window.TanjiroPlaybook.general && window.TanjiroPlaybook.general(text);
+    if (gen) {
+      var near = res.filter(function (r) { return r.s >= 0.2; }).slice(0, 2).map(function (r) { return r.e.q[0]; });
+      return botSay({ who: 'bot', text: gen.html, links: gen.links, chips: near.length ? near : [L.callback], chipsLabel: near.length ? L.more : '' });
     }
     if (best && best.s >= 0.2) {
       return botSay({ who: 'bot', text: L.unsure, chips: res.slice(0, 3).map(function (r) { return r.e.q[0]; }) });
@@ -283,5 +299,5 @@
     else if (!sessionStorage.getItem('tjTeased')) setTimeout(function () { if (!root.classList.contains('tj-open')) teaser.classList.add('show'); }, 6000);
   } catch (e) {}
 
-  window.Tanjiro = { ask: function (q) { setOpen(true); ask(q); }, search: search };
+  window.Tanjiro = { ask: function (q) { setOpen(true); ask(q); }, search: search, smallTalk: smallTalk };
 })();

@@ -171,6 +171,9 @@
   /* ---------- 5. Industries: pinned horizontal scroll with image parallax ---------- */
   var ind = $('.ind');
   var indST = null;
+  // Pins must be measured top-to-bottom: refresh before the pillars pin when industries sits above it, after it otherwise
+  var pillarsEl = $('.pillars');
+  var indPriority = (ind && pillarsEl && (ind.compareDocumentPosition(pillarsEl) & Node.DOCUMENT_POSITION_FOLLOWING)) ? 1 : -1;
   if (hasGsap && ind && !reduced) {
     gsap.matchMedia().add('(min-width: 901px)', function () {
       var track = $('.ind-track', ind);
@@ -180,7 +183,7 @@
         x: function () { return -dist(); }, ease: 'none',
         scrollTrigger: {
           trigger: $('.ind-pin', ind), start: 'top top', end: function () { return '+=' + dist(); },
-          pin: true, scrub: 0.6, anticipatePin: 1, invalidateOnRefresh: true, refreshPriority: -1,
+          pin: true, scrub: 0.6, anticipatePin: 1, invalidateOnRefresh: true, refreshPriority: indPriority,
           onUpdate: function (st) { if (bar) bar.style.setProperty('--p', st.progress.toFixed(3)); }
         }
       });

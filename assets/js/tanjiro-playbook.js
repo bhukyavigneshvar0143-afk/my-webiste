@@ -113,6 +113,9 @@
   ];
   var PLAN = /how (should|can|do|to|would)|step.?by.?step|\bplan\b|strategy|approach|priorit|roadmap|framework|apply|best way|where (do|should) (i|we) start|what should (i|we) do/;
 
+  // Words that signal a marketing question even when no specific channel is named
+  var MKT = /market|advertis|\bads?\b|promot|campaign|brand|customer|client|sales?\b|sell|audience|traffic|visib|reach|engagement|followers|viral|funnel|conversion|roi\b|roas|\bcpc\b|\bcpm\b|\bctr\b|cpa\b|cac\b|budget|keyword|backlink|hashtag|caption|post(s|ing)?\b|video|creative|copywrit|landing|online|digital|grow (my|our)|growth|business|startup|competitor|pricing strateg|retention|loyalty|newsletter|seo|sem\b|ppc|whatsapp|telegram|pinterest|tiktok|snapchat|quora|reddit|podcast|webinar|event|pr\b|press release|reputation|review/;
+
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var cap = function (s) { return s.charAt(0).toUpperCase() + s.slice(1); };
 
@@ -163,6 +166,15 @@
       }
       if (strong || ((d.ind || d.plan) && weakFaq)) return compose(d);
       return null;                                      // short questions ("what is SEO") stay with the FAQ
+    },
+    // Last resort when the FAQ has no confident answer: any marketing-related question still gets a practical plan.
+    // Clearly off-topic text returns null so the widget can offer the team instead.
+    general: function (text) {
+      var d = detect(text);
+      if (!d.ch && !d.ind && !d.goal && !d.con && !MKT.test(' ' + String(text).toLowerCase() + ' ')) return null;
+      if (!d.ch) d.ch = CH[CH.length - 1];
+      if (!d.stage) d.stage = STAGE[STAGE.length - 1];   // no stage given: start from the basics
+      return compose(d);
     },
     channels: CH.map(function (c) { return c.n; })
   };
