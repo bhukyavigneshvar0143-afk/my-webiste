@@ -342,6 +342,12 @@ html.intro-skip .site-intro { animation-delay: 0s; animation-duration: .3s; }
 @keyframes pulseDot { 70% { box-shadow: 0 0 0 10px rgba(52,211,153,0); } 100% { box-shadow: 0 0 0 0 rgba(52,211,153,0); } }
 .hero-copy h1 { font-size: clamp(38px, 6.2vw, 84px); margin-top: 22px; letter-spacing: -0.035em; }
 .hero-copy h1 .script { font-size: 1.02em; display: inline-block; }
+/* SEO: the keyword tag is the page H1; the slogan keeps the big-heading look */
+.hero-copy .hero-title { margin: 22px 0 0; line-height: 1.15; font-weight: 800; font-size: clamp(38px, 6.2vw, 84px); letter-spacing: -0.035em; }
+.hero-copy .hero-title .script { font-size: 1.02em; display: inline-block; }
+:root:not([lang="en"]) .hero-copy .hero-title { letter-spacing: 0; line-height: 1.35; font-size: clamp(32px, 5vw, 66px); }
+.hero-copy h1.hero-tag { margin: 0; font-size: 13px; font-weight: 600; line-height: inherit; letter-spacing: normal; }
+.related-service { margin-top: 28px; padding: 16px 20px; border-left: 3px solid var(--line-strong); }
 .hero-copy .lead { margin: 22px auto 0; animation: heroRise .9s var(--ease) 1s both; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-top: 34px; animation: heroRise .9s var(--ease) 1.15s both; }
 
@@ -853,6 +859,7 @@ a.info-card:hover { border-color: rgba(var(--orchid-rgb), .5); transform: transl
 :root:not([lang="en"]) .script { background: linear-gradient(100deg, var(--orchid), var(--gold)); -webkit-background-clip: text; background-clip: text; color: transparent; }
 :root:not([lang="en"]) h1, :root:not([lang="en"]) h2, :root:not([lang="en"]) h3, :root:not([lang="en"]) .scr-title { letter-spacing: 0; line-height: 1.35; }
 :root:not([lang="en"]) .hero-copy h1 { font-size: clamp(32px, 5vw, 66px); }
+:root:not([lang="en"]) .hero-copy h1.hero-tag { font-size: 13px; line-height: inherit; }
 :root:not([lang="en"]) .page-hero h1 { font-size: clamp(34px, 5.4vw, 74px); }
 :root:not([lang="en"]) .h2 { font-size: clamp(28px, 3.8vw, 48px); }
 :root:not([lang="en"]) .cta-band h2 { font-size: clamp(28px, 4.4vw, 54px); line-height: 1.35; }
