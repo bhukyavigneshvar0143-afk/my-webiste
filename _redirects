@@ -1,2 +1,22 @@
 # Internal tooling: keep it out of the public site
 /bot-training/*  /404  404!
+
+# Old .html addresses go to the clean URL (one version of each page for Google)
+/index.html  /  301!
+/about.html  /about  301!
+/blog-aeo-geo-ai-search.html  /blog-aeo-geo-ai-search  301!
+/blog-choose-digital-marketing-agency-hyderabad.html  /blog-choose-digital-marketing-agency-hyderabad  301!
+/blog-instagram-reels-local-business.html  /blog-instagram-reels-local-business  301!
+/blog-political-digital-campaign-strategy.html  /blog-political-digital-campaign-strategy  301!
+/blog-seo-vs-google-ads.html  /blog-seo-vs-google-ads  301!
+/blog.html  /blog  301!
+/careers.html  /careers  301!
+/contact.html  /contact  301!
+/performance-marketing-hyderabad.html  /performance-marketing-hyderabad  301!
+/political.html  /political  301!
+/privacy.html  /privacy  301!
+/seo-company-hyderabad.html  /seo-company-hyderabad  301!
+/services.html  /services  301!
+/social-media-marketing-hyderabad.html  /social-media-marketing-hyderabad  301!
+/terms.html  /terms  301!
+/website-development-hyderabad.html  /website-development-hyderabad  301!

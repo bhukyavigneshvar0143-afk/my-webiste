@@ -526,6 +526,68 @@
     })();
   }
 
+  /* ---------- Email links: on computers without a mail app, offer Gmail / Outlook / copy ---------- */
+  (function () {
+    var coarse = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+    if (coarse) return; // phones and tablets open their mail app reliably
+    var menu = null, lastLink = null;
+    var close = function () { if (menu) { menu.remove(); menu = null; if (lastLink) lastLink.setAttribute('aria-expanded', 'false'); } };
+    var parse = function (href) {
+      var raw = href.replace(/^mailto:/i, ''), q = raw.indexOf('?');
+      var to = decodeURIComponent(q < 0 ? raw : raw.slice(0, q)), params = {};
+      if (q >= 0) raw.slice(q + 1).split('&').forEach(function (p) { var kv = p.split('='); if (kv[0]) params[kv[0].toLowerCase()] = decodeURIComponent((kv[1] || '').replace(/\+/g, ' ')); });
+      var su = params.subject || '', body = params.body || '';
+      if (!body && /^(application|careers)/i.test(su)) {
+        var team = /^application\s*-\s*/i.test(su) ? su.replace(/^application\s*-\s*/i, '') : '';
+        body = 'Hi United Digital Agency team,\n\nI would like to apply ' + (team ? 'for the ' + team + ' team.' : 'for a role at United Digital Agency.') +
+          '\n\nName:\nPhone:\nPortfolio / LinkedIn link:\n\nA little about me:\n\n(Please attach your CV.)\n';
+      }
+      return { to: to, su: su, body: body };
+    };
+    var open = function (a) {
+      close();
+      var m = parse(a.getAttribute('href')), enc = encodeURIComponent;
+      var gmail = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + enc(m.to) + (m.su ? '&su=' + enc(m.su) : '') + (m.body ? '&body=' + enc(m.body) : '');
+      var outlook = 'https://outlook.live.com/mail/0/deeplink/compose?to=' + enc(m.to) + (m.su ? '&subject=' + enc(m.su) : '') + (m.body ? '&body=' + enc(m.body) : '');
+      var native = 'mailto:' + m.to + '?' + [m.su ? 'subject=' + enc(m.su) : '', m.body ? 'body=' + enc(m.body) : ''].filter(Boolean).join('&');
+      menu = document.createElement('div');
+      menu.className = 'mail-pick'; menu.setAttribute('role', 'menu'); menu.setAttribute('aria-label', 'Send an email');
+      menu.innerHTML =
+        '<span class="mp-to">' + m.to + '</span>' +
+        '<a role="menuitem" href="' + gmail + '" target="_blank" rel="noopener"><i class="fas fa-envelope-open-text"></i>Open in Gmail</a>' +
+        '<a role="menuitem" href="' + outlook + '" target="_blank" rel="noopener"><i class="fas fa-inbox"></i>Open in Outlook</a>' +
+        '<a role="menuitem" href="' + native.replace(/"/g, '&quot;') + '" data-native><i class="fas fa-laptop"></i>Use my email app</a>' +
+        '<button type="button" role="menuitem" data-copy><i class="fas fa-copy"></i><span>Copy email address</span></button>';
+      document.body.appendChild(menu);
+      lastLink = a; a.setAttribute('aria-expanded', 'true');
+      var r = a.getBoundingClientRect(), w = menu.offsetWidth, h = menu.offsetHeight;
+      var x = Math.min(Math.max(12, r.left), window.innerWidth - w - 12);
+      var y = r.bottom + 8; if (y + h > window.innerHeight - 12) y = Math.max(12, r.top - h - 8);
+      menu.style.left = x + 'px'; menu.style.top = y + 'px'; menu._y = window.scrollY;
+      menu.querySelector('a').focus({ preventScroll: true });
+      menu.addEventListener('click', function (e) {
+        var c = e.target.closest('[data-copy]');
+        if (c) {
+          e.preventDefault();
+          var done = function () { c.querySelector('span').textContent = 'Copied!'; setTimeout(close, 900); };
+          if (navigator.clipboard) navigator.clipboard.writeText(m.to).then(done, done); else done();
+          return;
+        }
+        if (e.target.closest('a')) setTimeout(close, 50);
+      });
+    };
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href^="mailto:"]');
+      if (a && !a.hasAttribute('data-native')) { e.preventDefault(); if (menu && lastLink === a) close(); else open(a); return; }
+      if (menu && !menu.contains(e.target)) close();
+    });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && menu) { var l = lastLink; close(); if (l) l.focus(); } });
+    window.addEventListener('resize', close);
+    window.addEventListener('scroll', function () {
+      if (menu && Math.abs(window.scrollY - (menu._y || 0)) > 60) close();
+    }, { passive: true });
+  })();
+
   /* ---------- Footer year ---------- */
   $$('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
 

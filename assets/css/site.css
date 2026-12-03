@@ -107,7 +107,7 @@ ul { margin: 0; padding: 0; list-style: none; }
   font-size: 13px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase;
   color: var(--accent-ink);
 }
-.eyebrow::before { content: ""; width: 28px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, var(--gold), var(--orchid)); }
+/* eyebrow labels: no leading line (removed on request) */
 .h2 { font-size: clamp(32px, 4.6vw, 58px); margin-top: 16px; }
 .h2.sm { font-size: clamp(28px, 3.6vw, 44px); }
 .script { font-family: var(--f-script); font-weight: 400; letter-spacing: 0; color: var(--accent-ink); }
@@ -1359,7 +1359,7 @@ body { overflow-x: clip; }
 .mf-text .w.lit { color: var(--ink); }
 .mf-text .w.hl.lit { color: var(--accent-ink); }
 .mf-sign { margin-top: 34px; display: flex; align-items: center; gap: 14px; color: var(--muted); font-family: var(--f-script); font-size: clamp(18px, 2vw, 24px); }
-.mf-sign::before { content: ""; width: 48px; height: 2px; background: linear-gradient(90deg, var(--gold), var(--orchid)); }
+/* manifesto signature: no leading line */
 
 /* ---------- About: values orbit ---------- */
 .orbit-sec { background: var(--glow-bg), var(--bg); }
@@ -1678,3 +1678,11 @@ body { overflow-x: clip; }
   .orbit-spin, .on-rot, .orbit-core::after, .lab-link::after, .fit-card::before, .fit-ring, .reach-tile.big::after, .askt-mascot { animation: none; }
 }
 .bp-ph { color: var(--dim); font-style: italic; }
+
+/* ---------- Email chooser (desktop mailto fallback) ---------- */
+.mail-pick { position: fixed; z-index: 1200; min-width: 240px; padding: 8px; border-radius: var(--r-md); background: var(--surface); border: 1px solid var(--line-strong); box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 2px; animation: mpIn .22s var(--ease); }
+.mail-pick .mp-to { font-size: 12px; color: var(--muted); padding: 6px 12px 8px; border-bottom: 1px solid var(--line); margin-bottom: 4px; word-break: break-all; }
+.mail-pick a, .mail-pick button { display: flex; align-items: center; gap: 10px; width: 100%; padding: 10px 12px; border-radius: var(--r-sm); font: 600 14px/1.2 var(--f-sans); color: var(--ink); background: none; border: 0; text-align: left; cursor: pointer; text-decoration: none; }
+.mail-pick a:hover, .mail-pick button:hover, .mail-pick a:focus-visible, .mail-pick button:focus-visible { background: var(--surface-2); outline: none; }
+.mail-pick i { width: 18px; text-align: center; color: var(--accent-ink); }
+@keyframes mpIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
