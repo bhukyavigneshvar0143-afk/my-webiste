@@ -1845,3 +1845,7 @@ body { overflow-x: clip; }
   .ge::after, .ge-aurora i, .ge-core-ring, .ge-orbit, .ge-core-orb { animation: none !important; }
   .ge-spark .draw { stroke-dashoffset: 0; }
 }
+
+/* Explore links inside the dark service cards */
+.scard .btn-ghost { color: #fff; border-color: rgba(255,255,255,.38); background: rgba(255,255,255,.06); }
+.scard .btn-ghost:hover { background: #fff; color: var(--wine); border-color: #fff; }
