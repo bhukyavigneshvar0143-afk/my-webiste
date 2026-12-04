@@ -396,7 +396,7 @@
           setTimeout(function () { if (msg) msg.className = 'form-message'; }, 6000);
         })
         .catch(function () {
-          show('Sorry, something went wrong. Please try again or email uniteddigitalagency08@gmail.com.', 'error');
+          show('Sorry, something went wrong. Please try again or email hello@uniteddigitalagency.in.', 'error');
         })
         .then(function () { if (btn) btn.disabled = false; });
     });
