@@ -1849,3 +1849,57 @@ body { overflow-x: clip; }
 /* Explore links inside the dark service cards */
 .scard .btn-ghost { color: #fff; border-color: rgba(255,255,255,.38); background: rgba(255,255,255,.06); }
 .scard .btn-ghost:hover { background: #fff; color: var(--wine); border-color: #fff; }
+
+/* Growth Engine v2: photo avatars + higher contrast labels */
+.ge-ph { position: relative; flex: none; width: 44px; height: 44px; border-radius: 50%; }
+.ge-ph img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; box-shadow: 0 0 0 2px rgba(255,255,255,.85), 0 8px 18px -8px rgba(0,0,0,.9); }
+.ge-badge {
+  position: absolute; right: -5px; bottom: -4px; width: 21px; height: 21px; border-radius: 50%;
+  display: grid; place-items: center; font-size: 10.5px; color: #fff;
+  background: linear-gradient(140deg, #c45aa6, #6b1a60); box-shadow: 0 0 0 2px #1b0820;
+}
+.ge-gate .ge-badge { background: linear-gradient(140deg, #9b6bd6, #43207a); }
+.ge-out .ge-badge { background: linear-gradient(140deg, #f6d49a, #b57a2a); color: #2a1206; }
+.ge-rev .ge-badge { background: #2a1206; color: var(--gold); box-shadow: 0 0 0 2px #f2cf8f; }
+.ge-rev .ge-ph img { box-shadow: 0 0 0 2px #2a1206; }
+
+.ge-node { font-size: 15px; font-weight: 700; color: #fff; padding: 8px 18px 8px 8px; gap: 13px; letter-spacing: .005em;
+  background: linear-gradient(135deg, rgba(40,12,44,.88), rgba(24,8,28,.82)); border-color: rgba(255,255,255,.22); }
+.ge-rev { color: #2a1206; font-size: 16px; }
+.ge-step { font-size: 13.5px; color: #fff; letter-spacing: .2em; }
+.ge-step b { color: var(--gold); }
+
+.ge-core-orb { overflow: hidden; isolation: isolate; }
+.ge-core-ph { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+.ge-core-orb::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 50%;
+  background: radial-gradient(circle at 50% 45%, rgba(60,10,62,.55), rgba(40,6,44,.85) 70%); }
+.ge-core-orb b { font-size: clamp(15px, 1.4vw, 18px); text-shadow: 0 2px 10px rgba(0,0,0,.7); }
+.ge-core-orb small { font-size: 11.5px; color: #fff; text-shadow: 0 2px 8px rgba(0,0,0,.8); }
+
+@media (max-width: 860px) {
+  .ge-col .ge-node { font-size: 14px; padding: 6px 12px 6px 6px; gap: 10px; }
+  .ge-ph { width: 36px; height: 36px; }
+  .ge-badge { width: 18px; height: 18px; font-size: 9px; right: -4px; bottom: -3px; }
+  .ge-step { font-size: 12.5px; }
+}
+.ge-node.ge-rev { color: #2a1206; background: linear-gradient(120deg, #f7dba6, var(--gold) 55%, #c78e3c); border-color: rgba(255,255,255,.45); }
+.ge-core-orb small { font-size: 10.5px; letter-spacing: .06em; padding: 0 10%; }
+@media (min-width: 861px) { .ge-grid { column-gap: clamp(22px, 4.2vw, 70px); } }
+@media (min-width: 1200px) { .ge-node { white-space: nowrap; } }
+@media (min-width: 861px) and (max-width: 1199px) {
+  .ge-node { font-size: 13.5px; padding: 6px 12px 6px 6px; gap: 9px; }
+  .ge-ph { width: 36px; height: 36px; }
+  .ge-badge { width: 18px; height: 18px; font-size: 9px; right: -4px; bottom: -3px; }
+  .ge-core { width: 168px; }
+  .ge-core-orb { width: 72%; }
+  .ge-core-orb b { font-size: 13.5px; letter-spacing: .03em; }
+  .ge-core-orb small { font-size: 9.5px; }
+  .ge-step { font-size: 12px; letter-spacing: .14em; }
+}
+@media (max-width: 860px) {
+  .ge-core { width: 190px; }
+  .ge-core-orb { width: 74%; }
+  .ge-core-orb b { font-size: 14px; letter-spacing: .03em; }
+  .ge-core-orb small { font-size: 10px; }
+  .ge-col .ge-node { font-size: 13.5px; }
+}
