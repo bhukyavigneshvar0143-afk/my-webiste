@@ -107,15 +107,16 @@
       var e = q.t < 0.5 ? 2 * q.t * q.t : 1 - Math.pow(-2 * q.t + 2, 2) / 2; // ease in-out
       var rgb = q.l.gold ? '242,201,132' : '232,170,222';
       for (var k = 6; k >= 0; k--) { // trail
-        var tt = Math.max(0, e - k * 0.018), c = pt(q.l.p, tt), a = (1 - k / 7) * 0.55;
+        var tt = Math.max(0, e - k * 0.018), c = pt(q.l.p, tt), a = (1 - k / 7) * 0.5 * Math.min(1, q.t / 0.12, (1 - q.t) / 0.12);
         ctx.fillStyle = 'rgba(' + rgb + ',' + a + ')';
         ctx.beginPath(); ctx.arc(c.x, c.y, q.size * (1 - k / 10), 0, 6.283); ctx.fill();
       }
       var h = pt(q.l.p, e);
-      var glow = ctx.createRadialGradient(h.x, h.y, 0, h.x, h.y, q.size * 6);
-      glow.addColorStop(0, 'rgba(' + rgb + ',.9)'); glow.addColorStop(1, 'rgba(' + rgb + ',0)');
-      ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(h.x, h.y, q.size * 6, 0, 6.283); ctx.fill();
-      ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(h.x, h.y, q.size * 0.8, 0, 6.283); ctx.fill();
+      var fade = Math.min(1, q.t / 0.12, (1 - q.t) / 0.12); // fade in/out at the buttons so glows never sit on labels
+      var glow = ctx.createRadialGradient(h.x, h.y, 0, h.x, h.y, q.size * 4.5);
+      glow.addColorStop(0, 'rgba(' + rgb + ',' + (0.75 * fade) + ')'); glow.addColorStop(1, 'rgba(' + rgb + ',0)');
+      ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(h.x, h.y, q.size * 4.5, 0, 6.283); ctx.fill();
+      ctx.fillStyle = 'rgba(255,255,255,' + fade + ')'; ctx.beginPath(); ctx.arc(h.x, h.y, q.size * 0.8, 0, 6.283); ctx.fill();
     }
     ctx.globalCompositeOperation = 'source-over';
     raf = requestAnimationFrame(frame);
