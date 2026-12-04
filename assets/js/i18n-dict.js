@@ -741,7 +741,7 @@ window.UDA_DICT = {
   "Three simple steps": ["మూడు సులభమైన <span class=\"script\">అడుగులు</span>", "तीन आसान <span class=\"script\">कदम</span>"],
   "We look for curiosity, ownership, strong craft, and clear communication — experience level matters less than how you think and work.": ["మేము ఆసక్తి, బాధ్యత, బలమైన నైపుణ్యం మరియు స్పష్టమైన కమ్యూనికేషన్ కోసం చూస్తాము — అనుభవం కంటే మీరు ఎలా ఆలోచిస్తారు, ఎలా పనిచేస్తారు అనేది ముఖ్యం.", "हम जिज्ञासा, ज़िम्मेदारी, मज़बूत हुनर और साफ़ संवाद देखते हैं — अनुभव से ज़्यादा मायने रखता है कि आप कैसे सोचते और काम करते हैं।"],
   "Send your profile": ["మీ ప్రొఫైల్ పంపండి", "अपनी प्रोफ़ाइल भेजें"],
-  "Email your CV and the area you are interested in to uniteddigitalagency08@gmail.com.": ["మీ CV మరియు ఆసక్తి ఉన్న రంగాన్ని uniteddigitalagency08@gmail.com కు ఈమెయిల్ చేయండి.", "अपना CV और रुचि का क्षेत्र uniteddigitalagency08@gmail.com पर ईमेल करें।"],
+  "Email your CV and the area you are interested in to hello@uniteddigitalagency.in.": ["మీ CV మరియు ఆసక్తి ఉన్న రంగాన్ని hello@uniteddigitalagency.in కు ఈమెయిల్ చేయండి.", "अपना CV और रुचि का क्षेत्र hello@uniteddigitalagency.in पर ईमेल करें।"],
   "Share your best work": ["మీ ఉత్తమ పనిని పంచుకోండి", "अपना सबसे अच्छा काम दिखाएँ"],
   "Add a portfolio, reel, writing samples, or links to campaigns you are proud of.": ["పోర్ట్‌ఫోలియో, రీల్, రచనా నమూనాలు లేదా మీరు గర్వించే క్యాంపెయిన్‌ల లింకులు జత చేయండి.", "पोर्टफ़ोलियो, रील, लेखन के नमूने या उन कैंपेन के लिंक जोड़ें जिन पर आपको गर्व है।"],
   "Talk to us": ["మాతో మాట్లాడండి", "हमसे बात करें"],
