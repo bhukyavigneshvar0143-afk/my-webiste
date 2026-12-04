@@ -521,62 +521,47 @@
           <p class="lead reveal">Every customer touchpoint connects directly to revenue through our closed-loop marketing engine &mdash; we focus on measurable growth, not just activity.</p>
         </div>
 
-        <div class="flow-box reveal-scale" aria-hidden="true">
-          <svg class="fl" viewBox="0 0 1100 400">
-            <defs>
-              <radialGradient id="hubGrad" cx=".4" cy=".35"><stop offset="0" stop-color="#b44a94"/><stop offset=".7" stop-color="#4a0e4e"/><stop offset="1" stop-color="#2a0a2e"/></radialGradient>
-            </defs>
-            <text class="fl-stage" x="90" y="34" text-anchor="middle">01 ATTRACT</text>
-            <text class="fl-stage" x="380" y="34" text-anchor="middle">02 CAPTURE</text>
-            <text class="fl-stage" x="700" y="34" text-anchor="middle">03 NURTURE</text>
-            <text class="fl-stage" x="980" y="34" text-anchor="middle">04 CONVERT</text>
-
-            <!-- lines -->
-            <path id="l1" class="fl-ln" d="M160 88 C230 88 230 148 300 148"/>
-            <path id="l2" class="fl-ln" d="M160 148 C230 148 230 148 300 148"/>
-            <path id="l3" class="fl-ln" d="M160 208 C230 208 230 208 300 208"/>
-            <path id="l4" class="fl-ln" d="M160 268 C230 268 230 208 300 208"/>
-            <path id="l5" class="fl-ln" d="M160 328 C230 328 230 268 300 268"/>
-            <path id="m1" class="fl-ln" d="M460 148 C560 148 560 210 628 210"/>
-            <path id="m2" class="fl-ln" d="M460 208 C560 208 560 210 628 210"/>
-            <path id="m3" class="fl-ln" d="M460 268 C560 268 560 210 628 210"/>
-            <path id="r1" class="fl-ln gold" d="M772 210 C840 210 840 148 900 148"/>
-            <path id="r2" class="fl-ln gold" d="M772 210 C840 210 840 208 900 208"/>
-            <path id="r3" class="fl-ln gold" d="M772 210 C840 210 840 268 900 268"/>
-
-            <!-- travelling dots -->
-            <circle r="4" class="fl-dot"><animateMotion dur="2.4s" repeatCount="indefinite"><mpath href="#l1"/></animateMotion></circle>
-            <circle r="4" class="fl-dot"><animateMotion dur="2.4s" begin=".6s" repeatCount="indefinite"><mpath href="#l4"/></animateMotion></circle>
-            <circle r="4" class="fl-dot"><animateMotion dur="2.4s" begin="1.2s" repeatCount="indefinite"><mpath href="#l5"/></animateMotion></circle>
-            <circle r="4" class="fl-dot"><animateMotion dur="2.2s" begin=".3s" repeatCount="indefinite"><mpath href="#m1"/></animateMotion></circle>
-            <circle r="4" class="fl-dot"><animateMotion dur="2.2s" begin="1.1s" repeatCount="indefinite"><mpath href="#m3"/></animateMotion></circle>
-            <circle r="4" class="fl-dot"><animateMotion dur="2s" begin=".5s" repeatCount="indefinite"><mpath href="#r1"/></animateMotion></circle>
-            <circle r="4" class="fl-dot"><animateMotion dur="2s" begin="1.3s" repeatCount="indefinite"><mpath href="#r3"/></animateMotion></circle>
-
-            <!-- attract -->
-            <g class="fl-chip s1"><rect x="20" y="70" width="140" height="36" rx="18"/><text x="90" y="93" text-anchor="middle">Google Ads</text></g>
-            <g class="fl-chip s1"><rect x="20" y="130" width="140" height="36" rx="18"/><text x="90" y="153" text-anchor="middle">Meta Ads</text></g>
-            <g class="fl-chip s1"><rect x="20" y="190" width="140" height="36" rx="18"/><text x="90" y="213" text-anchor="middle">SEO &amp; AEO</text></g>
-            <g class="fl-chip s1"><rect x="20" y="250" width="140" height="36" rx="18"/><text x="90" y="273" text-anchor="middle">Reels &amp; Social</text></g>
-            <g class="fl-chip s1"><rect x="20" y="310" width="140" height="36" rx="18"/><text x="90" y="333" text-anchor="middle">YouTube</text></g>
-            <!-- capture -->
-            <g class="fl-chip s2"><rect x="300" y="130" width="160" height="36" rx="18"/><text x="380" y="153" text-anchor="middle">Landing Pages</text></g>
-            <g class="fl-chip s2"><rect x="300" y="190" width="160" height="36" rx="18"/><text x="380" y="213" text-anchor="middle">Lead Forms</text></g>
-            <g class="fl-chip s2"><rect x="300" y="250" width="160" height="36" rx="18"/><text x="380" y="273" text-anchor="middle">WhatsApp &amp; Calls</text></g>
-            <!-- hub -->
-            <g class="fl-hub s3">
-              <circle class="fl-ring" cx="700" cy="210" r="72"/>
-              <circle class="fl-ring r2" cx="700" cy="210" r="72"/>
-              <circle class="fl-hub-c" cx="700" cy="210" r="72"/>
-              <text class="fl-hub-t" x="700" y="204" text-anchor="middle">UDA ENGINE</text>
-              <text class="fl-sub" x="700" y="226" text-anchor="middle">CRM · TELECALLERS</text>
-            </g>
-            <!-- convert -->
-            <g class="fl-chip s4"><rect x="900" y="130" width="170" height="36" rx="18"/><text x="985" y="153" text-anchor="middle">Qualified Leads</text></g>
-            <g class="fl-chip s4"><rect x="900" y="190" width="170" height="36" rx="18"/><text x="985" y="213" text-anchor="middle">Booked Meetings</text></g>
-            <g class="fl-chip fl-sale s5"><rect x="900" y="250" width="170" height="36" rx="18"/><text x="985" y="273" text-anchor="middle">Revenue &#8377;</text></g>
-            <text class="fl-num" x="550" y="380" text-anchor="middle">Every stage tracked, reported, and optimised</text>
-          </svg>
+        <div class="ge reveal-scale" id="growthEngine" role="img" aria-label="How United Digital Agency turns traffic from ads, search, social and video into leads, nurtures them through its CRM and telecallers, and converts them into meetings and revenue.">
+          <canvas class="ge-canvas" aria-hidden="true"></canvas>
+          <div class="ge-aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="ge-grid" aria-hidden="true">
+            <div class="ge-col" data-col="1">
+              <span class="ge-step"><b>01</b>Attract</span>
+              <div class="ge-node" data-id="a1" data-to="c1"><span class="ge-ic"><i class="fab fa-google"></i></span>Google Ads</div>
+              <div class="ge-node" data-id="a2" data-to="c1"><span class="ge-ic"><i class="fab fa-meta"></i></span>Meta Ads</div>
+              <div class="ge-node" data-id="a3" data-to="c2"><span class="ge-ic"><i class="fas fa-magnifying-glass-chart"></i></span>SEO &amp; AEO</div>
+              <div class="ge-node" data-id="a4" data-to="c2,c3"><span class="ge-ic"><i class="fab fa-instagram"></i></span>Reels &amp; Social</div>
+              <div class="ge-node" data-id="a5" data-to="c3"><span class="ge-ic"><i class="fab fa-youtube"></i></span>YouTube</div>
+            </div>
+            <div class="ge-col" data-col="2">
+              <span class="ge-step"><b>02</b>Capture</span>
+              <div class="ge-node ge-gate" data-id="c1" data-to="core"><span class="ge-ic"><i class="fas fa-window-maximize"></i></span>Landing Pages</div>
+              <div class="ge-node ge-gate" data-id="c2" data-to="core"><span class="ge-ic"><i class="fas fa-file-pen"></i></span>Lead Forms</div>
+              <div class="ge-node ge-gate" data-id="c3" data-to="core"><span class="ge-ic"><i class="fab fa-whatsapp"></i></span>WhatsApp &amp; Calls</div>
+            </div>
+            <div class="ge-col ge-col-core" data-col="3">
+              <span class="ge-step"><b>03</b>Nurture</span>
+              <div class="ge-core" data-id="core" data-to="o1,o2,o3">
+                <span class="ge-core-ring"></span>
+                <span class="ge-core-ring r2"></span>
+                <span class="ge-orbit"><i></i><i></i><i></i></span>
+                <span class="ge-core-orb">
+                  <b>UDA Engine</b>
+                  <small>CRM &middot; Telecallers</small>
+                </span>
+              </div>
+            </div>
+            <div class="ge-col" data-col="4">
+              <span class="ge-step"><b>04</b>Convert</span>
+              <div class="ge-node ge-out" data-id="o1"><span class="ge-ic"><i class="fas fa-user-check"></i></span>Qualified Leads</div>
+              <div class="ge-node ge-out" data-id="o2"><span class="ge-ic"><i class="fas fa-calendar-check"></i></span>Booked Meetings</div>
+              <div class="ge-node ge-rev" data-id="o3">
+                <span class="ge-ic"><i class="fas fa-indian-rupee-sign"></i></span>Revenue
+                <svg class="ge-spark" viewBox="0 0 120 36" preserveAspectRatio="none"><path class="base" d="M2 32 L18 28 L30 30 L44 22 L58 24 L72 15 L86 17 L100 8 L118 3"/><path class="draw" d="M2 32 L18 28 L30 30 L44 22 L58 24 L72 15 L86 17 L100 8 L118 3"/></svg>
+              </div>
+            </div>
+          </div>
+          <p class="ge-foot">Every stage tracked, reported and optimised</p>
         </div>
 
         <ol class="journey">
@@ -803,6 +788,7 @@
   <script src="assets/js/i18n.js"></script>
   <script src="assets/js/site.js"></script>
   <script src="assets/js/home.js"></script>
+  <script src="assets/js/growth-engine.js" defer></script>
   <script src="assets/js/tanjiro-kb.js"></script>
   <script src="assets/js/tanjiro-kb-more.js"></script>
   <script src="assets/js/tanjiro-kb-extra.js"></script>
