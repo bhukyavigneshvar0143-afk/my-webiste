@@ -32,7 +32,7 @@
 
   --f-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'SF Pro', 'Inter', 'Segoe UI', Roboto, system-ui, sans-serif;
   --f-display: 'Sofia Sans Extra Condensed', 'Anton', 'Arial Narrow', sans-serif;
-  --f-script: 'Courgette', cursive;
+  --f-script: var(--f-sans);
 
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
   --wrap: 1240px;
@@ -112,7 +112,10 @@ ul { margin: 0; padding: 0; list-style: none; }
 /* eyebrow labels: no leading line (removed on request) */
 .h2 { font-size: clamp(32px, 4.6vw, 58px); margin-top: 16px; }
 .h2.sm { font-size: clamp(28px, 3.6vw, 44px); }
-.script { font-family: var(--f-script); font-weight: 400; letter-spacing: 0; color: var(--accent-ink); }
+.script { font-family: var(--f-sans); font-style: italic; font-weight: 800; letter-spacing: -.02em; padding-right: .08em; margin-right: -.04em; }
+.script, .script .split-word { background-image: linear-gradient(100deg, var(--accent-ink) 0%, #c0569f 55%, var(--gold) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
+.script .split-word { padding-right: .06em; margin-right: -.06em; }
+.political .script, .political .script .split-word, .pol-hero .script, .pol-hero .script .split-word, .ge .script { background-image: linear-gradient(100deg, var(--orchid) 0%, #e7a6d6 50%, var(--gold) 100%); }
 .grad-text { background: linear-gradient(100deg, var(--orchid), var(--gold)); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .lead { font-size: clamp(16px, 1.3vw, 18px); color: var(--muted); margin-top: 18px; max-width: 640px; }
 .center { text-align: center; }
@@ -619,7 +622,7 @@ html.intro-skip .site-intro { animation-delay: 0s; animation-duration: .3s; }
 /* ---------- POLITICAL band ---------- */
 .political { position: relative; overflow: hidden; background: linear-gradient(170deg, #1d0a20, #0a040c); color: #fff; }
 .political .lead { color: rgba(255,255,255,.72); }
-.political .eyebrow, .political .script { color: var(--orchid); }
+.political .eyebrow { color: var(--orchid); }
 .pol-marquee { display: flex; width: max-content; gap: 40px; font: 400 clamp(70px, 11vw, 160px)/1 var(--f-display); color: transparent; -webkit-text-stroke: 1px rgba(255,255,255,.12); white-space: nowrap; animation: marq 40s linear infinite; user-select: none; }
 .pol-marquee span::after { content: "\2726"; display: inline-block; margin-left: 40px; font-size: .35em; vertical-align: middle; color: rgba(var(--gold-rgb), .5); -webkit-text-stroke: 0; }
 @keyframes marq { to { transform: translateX(-50%); } }
@@ -1106,7 +1109,7 @@ a.info-card:hover { border-color: rgba(var(--orchid-rgb), .5); transform: transl
 .pol-hero .crumbs, .pol-hero .crumbs a { color: rgba(255,255,255,.75); }
 .pol-hero .eyebrow { color: var(--gold); margin-top: 22px; }
 .pol-hero h1 { font-size: clamp(42px, 7vw, 100px); letter-spacing: -0.04em; margin-top: 18px; max-width: 1050px; color: #fff; }
-.pol-hero h1 .script { color: var(--orchid); }
+/* pol-hero accent uses the light gradient */
 .pol-hero .lead { color: rgba(255,255,255,.82); max-width: 680px; animation: heroRise .9s var(--ease) .5s both; }
 .pol-hero .hero-actions { justify-content: flex-start; }
 .pol-hero .btn-ghost { color: #fff; border-color: rgba(255,255,255,.4); }
@@ -1914,3 +1917,6 @@ body { overflow-x: clip; }
 .footer-word .cv-art { width: min(100%, calc(var(--ar) * var(--h))); height: auto; }
 .footer-word .cv-art path { stroke: var(--line-strong); stroke-width: 1px; }
 .pol-marquee .cv-art path { stroke: rgba(255,255,255,.14); stroke-width: 1px; }
+
+/* Former handwritten-font elements now use SF Pro italic */
+.quote-callout, .founder-sign, .mf-sign { font-style: italic; font-weight: 600; }
