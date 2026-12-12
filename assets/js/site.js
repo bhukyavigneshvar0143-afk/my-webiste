@@ -155,6 +155,24 @@
   });
 
   /* ---------- Reveal on scroll ---------- */
+  // One continuous gradient across each accent phrase, even after it is split into words
+  var alignAccent = function () {
+    $$('.script').forEach(function (s) {
+      var words = s.querySelectorAll('.split-word');
+      if (!words.length) return;
+      var r = s.getBoundingClientRect();
+      Array.prototype.forEach.call(words, function (w) {
+        var wr = w.getBoundingClientRect();
+        w.style.backgroundSize = Math.max(r.width, 1) + 'px 100%';
+        w.style.backgroundPosition = (r.left - wr.left) + 'px 0';
+      });
+    });
+  };
+  alignAccent();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(alignAccent);
+  window.addEventListener('load', alignAccent);
+  var accentT; window.addEventListener('resize', function () { clearTimeout(accentT); accentT = setTimeout(alignAccent, 150); });
+
   var revealEls = $$('.reveal, .reveal-scale, .reveal-split, .reveal-clip, .journey li');
   if ('IntersectionObserver' in window && !reduced) {
     var io = new IntersectionObserver(function (entries) {
