@@ -1,3 +1,5 @@
+/* Display font for numbers and stats: Sofia Sans Extra Condensed (SIL Open Font License, see assets/fonts/OFL-sofia-sans.txt) */
+@font-face { font-family: 'Sofia Sans Extra Condensed'; src: url('../fonts/sofia-sans-extra-condensed-800.woff2') format('woff2'); font-weight: 100 900; font-style: normal; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 /* ==========================================================================
    UNITED DIGITAL AGENCY — Scroll-motion design system
    Shared by every page. Palette: plum / wine / orchid / gold on near-black.
@@ -28,8 +30,8 @@
   --shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.75);
   --glow-bg: radial-gradient(60% 50% at 50% 0%, rgba(var(--plum-rgb), 0.55), transparent 70%);
 
-  --f-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --f-display: 'Anton', 'Inter', sans-serif;
+  --f-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'SF Pro', 'Inter', 'Segoe UI', Roboto, system-ui, sans-serif;
+  --f-display: 'Sofia Sans Extra Condensed', 'Anton', 'Arial Narrow', sans-serif;
   --f-script: 'Courgette', cursive;
 
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
@@ -852,8 +854,8 @@ a.info-card:hover { border-color: rgba(var(--orchid-rgb), .5); transform: transl
 .lang-note i { color: var(--gold); }
 
 /* ---------- Telugu / Hindi typography ---------- */
-:root[lang="te"] body { font-family: 'Inter', 'Noto Sans Telugu', system-ui, sans-serif; }
-:root[lang="hi"] body { font-family: 'Inter', 'Noto Sans Devanagari', system-ui, sans-serif; }
+:root[lang="te"] body { font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Noto Sans Telugu', system-ui, sans-serif; }
+:root[lang="hi"] body { font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Noto Sans Devanagari', system-ui, sans-serif; }
 :root[lang="te"] .script { font-family: 'Noto Sans Telugu', sans-serif; font-weight: 800; }
 :root[lang="hi"] .script { font-family: 'Noto Sans Devanagari', sans-serif; font-weight: 800; }
 :root:not([lang="en"]) .script { background: linear-gradient(100deg, var(--orchid), var(--gold)); -webkit-background-clip: text; background-clip: text; color: transparent; }
@@ -1903,3 +1905,12 @@ body { overflow-x: clip; }
   .ge-core-orb small { font-size: 10px; }
   .ge-col .ge-node { font-size: 13.5px; }
 }
+
+/* Coolvetica word artwork (outlined SVG, fixed artwork; no font file is served) */
+.cv-art { display: inline-block; height: var(--h); width: calc(var(--ar) * var(--h)); overflow: visible; vertical-align: baseline; }
+.cv-art path { fill: none; stroke-width: 1.5px; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+.hero-word .cv-art path { stroke: rgba(var(--orchid-rgb), .45); }
+.page-hero-word .cv-art path { stroke: rgba(var(--orchid-rgb), .2); }
+.footer-word .cv-art { width: min(100%, calc(var(--ar) * var(--h))); height: auto; }
+.footer-word .cv-art path { stroke: var(--line-strong); stroke-width: 1px; }
+.pol-marquee .cv-art path { stroke: rgba(255,255,255,.14); stroke-width: 1px; }
