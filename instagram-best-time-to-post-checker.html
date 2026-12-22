@@ -155,7 +155,7 @@ var ind=document.getElementById('igt-ind'),day=document.getElementById('igt-day'
 var today='Wednesday';try{today=new Intl.DateTimeFormat('en-IN',{weekday:'long',timeZone:'Asia/Kolkata'}).format(new Date())}catch(e){}
 day.value=today;var F={posts:'post',reels:'post Reels',stories:'post Stories'};
 function upd(){var d=day.value,f=fmt.value,t=T[f][d];
-document.getElementById('igt-head').textContent='Best time to '+F[f]+' on '+(d===today?'today ('+d+')':d)+', IST';
+document.getElementById('igt-head').textContent='Best time to '+F[f]+' '+(d===today?'today ('+d+')':'on '+d)+', IST';
 document.getElementById('igt-first').textContent=t[0];
 document.getElementById('igt-second').textContent=t[1]?'Second choice: '+t[1]:'';
 document.getElementById('igt-note').textContent=N[d];
