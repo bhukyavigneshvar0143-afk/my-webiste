@@ -1920,3 +1920,6 @@ body { overflow-x: clip; }
 
 /* Former handwritten-font elements now use SF Pro italic */
 .quote-callout, .founder-sign, .mf-sign { font-style: italic; font-weight: 600; }
+/* Client photo avatars */
+.t-avatar.t-photo { background: var(--surface); }
+.t-avatar.t-photo img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; }
