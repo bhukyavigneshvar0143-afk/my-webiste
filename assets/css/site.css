@@ -1923,3 +1923,7 @@ body { overflow-x: clip; }
 /* Client photo avatars */
 .t-avatar.t-photo { width: 60px; height: 60px; flex: 0 0 60px; background: var(--surface); }
 .t-avatar.t-photo img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; }
+
+/* Linked chips */
+a.chip { text-decoration: none; transition: border-color .2s, background .2s; }
+a.chip:hover { border-color: rgba(var(--gold-rgb), .7); }
