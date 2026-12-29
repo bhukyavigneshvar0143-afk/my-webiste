@@ -686,7 +686,7 @@ html.intro-skip .site-intro { animation-delay: 0s; animation-duration: .3s; }
 @keyframes ctaDrift { to { transform: translate(30%, 20%); } }
 .cta-band .eyebrow { color: var(--gold); }
 .cta-band h2 {
-  font-size: clamp(28px, 4.2vw, 54px); margin: 18px auto 0; max-width: 900px;
+  font-size: clamp(26px, 3.2vw, 42px); margin: 18px auto 0; max-width: 900px;
   background: linear-gradient(100deg, #fff 40%, #f3cfee, #fff 60%) 0 0 / 250% 100%; -webkit-background-clip: text; background-clip: text; color: transparent;
   animation: ctaSheen 6s ease-in-out infinite;
 }
@@ -1196,7 +1196,7 @@ body:has(.pol-hero) .site-header:not(.scrolled) .icon-btn, body:has(.pol-hero) .
 .model-list { display: grid; gap: 10px; margin: 20px 0 4px; font-weight: 600; font-size: 14.5px; }
 .model-list li { display: flex; gap: 10px; align-items: center; }
 .model-list i { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: 10px; color: #1c0a1f; background: var(--gold); flex: none; }
-.gec-card-inner.model { min-height: 360px; }
+.gec-card-inner.model:has(.model-list) { min-height: 360px; }
 .process.process-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 1040px; margin: 0 auto; }
 .social-cards { display: grid; gap: 12px; margin-top: 28px; }
 .map-card { border-radius: 26px; overflow: hidden; border: 1px solid var(--line); box-shadow: var(--shadow); min-height: 420px; height: 100%; }
@@ -2004,4 +2004,21 @@ a.chip:hover { border-color: rgba(var(--gold-rgb), .7); }
   .lsvc-body p { font-size: 16px; }
   .kw-chips a { font-size: 13px; padding: 8px 13px; }
   .lsvc-num { font-size: 52px; }
+}
+
+/* Floating contact bar: keep it off the content on laptop-size screens */
+@media (min-width: 768px) and (max-width: 1439px) {
+  .social-bar { top: auto; bottom: 150px; transform: none; }
+  .social-bar a:not(.sb-call):not(.sb-wa) { display: none; }
+  @keyframes sbIn { from { opacity: 0; transform: translateX(40px); } }
+}
+@media (max-width: 767px) { .to-top { display: none; } }
+.incl-list { max-width: 980px; margin: 0 auto; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.incl-list li { padding: 18px 18px; font-size: 15.5px; }
+@media (max-width: 860px) { .incl-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) {
+  .incl-list { grid-template-columns: minmax(0, 1fr); }
+  .loc-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .loc-fact { padding: 14px; }
+  .loc-fact span { font-size: 14px; }
 }
