@@ -399,26 +399,52 @@
         return;
       }
       var btn = contactForm.querySelector('.form-submit');
-      var payload = new FormData(contactForm);
-      payload.set('form-name', 'contact');
+      var fd = new FormData(contactForm);
+      if (fd.get('bot-field')) return;
+      var payload = {
+        _subject: 'New website enquiry: ' + val('firstName') + ' ' + val('lastName') + ' (' + val('company') + ')',
+        _template: 'table',
+        _captcha: 'false',
+        Name: val('firstName') + ' ' + val('lastName'),
+        Email: val('email'),
+        Phone: val('phone'),
+        Company: val('company'),
+        Service: val('service'),
+        Budget: val('budget'),
+        Message: val('message'),
+        Page: location.href
+      };
       if (btn) btn.disabled = true;
-      fetch('/', {
+      fetch('https://formsubmit.co/ajax/hello@uniteddigitalagency.in', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: new URLSearchParams(payload).toString()
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(payload)
       })
         .then(function (res) {
           if (!res.ok) throw new Error('Submission failed: ' + res.status);
+          return res.json();
+        })
+        .then(function (data) {
+          if (data && String(data.success) === 'false') throw new Error(data.message || 'Not sent');
+          if (window.gtag) gtag('event', 'generate_lead', { method: 'contact_form' });
           show('Thank you! Your message has been received. Our leadership team will connect within 24 hours.', 'success');
           contactForm.reset();
           setTimeout(function () { if (msg) msg.className = 'form-message'; }, 6000);
         })
         .catch(function () {
-          show('Sorry, something went wrong. Please try again or email hello@uniteddigitalagency.in.', 'error');
+          show('Sorry, something went wrong. Please WhatsApp us on +91 77318 84456 or email hello@uniteddigitalagency.in.', 'error');
         })
         .then(function () { if (btn) btn.disabled = false; });
     });
   }
+
+
+  /* ---------- Lead click tracking (WhatsApp, call, contact buttons) ---------- */
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('[data-lead], a[href^="tel:"], a[href*="wa.me/"]');
+    if (!a || !window.gtag) return;
+    gtag('event', 'generate_lead', { method: a.getAttribute('data-lead') || (a.href.indexOf('tel:') === 0 ? 'phone' : 'whatsapp'), page_path: location.pathname });
+  });
 
   /* ---------- Parallax ([data-parallax="0.15"]) and reading progress ---------- */
   var parallaxEls = $$('[data-parallax]');

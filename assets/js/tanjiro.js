@@ -244,10 +244,11 @@
     var name = f.name.value.trim(), phone = f.phone.value.trim(), msg = f.querySelector('.tj-cb-msg');
     if (name.length < 2 || !/^[+\d][\d\s-]{8,15}$/.test(phone)) { msg.textContent = L.cbBad; return; }
     var lastQ = history.filter(function (h) { return h.who === 'me'; }).slice(-3).map(function (h) { return h.text; }).join(' | ');
-    var body = new URLSearchParams({ 'form-name': 'callback', name: name, phone: phone, question: lastQ, page: location.pathname }).toString();
+    var body = JSON.stringify({ _subject: 'Callback request: ' + name + ' (' + phone + ')', _template: 'table', _captcha: 'false', Name: name, Phone: phone, Question: lastQ, Page: location.href });
     f.querySelector('button').disabled = true;
-    fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: body })
-      .then(function (r) { if (!r.ok) throw new Error(r.status); f.remove(); botSay({ who: 'bot', text: L.cbOk }); })
+    fetch('https://formsubmit.co/ajax/hello@uniteddigitalagency.in', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: body })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (d) { if (d && String(d.success) === 'false') throw new Error('not sent'); if (window.gtag) gtag('event', 'generate_lead', { method: 'chat_callback' }); f.remove(); botSay({ who: 'bot', text: L.cbOk }); })
       .catch(function () { msg.textContent = L.cbFail; f.querySelector('button').disabled = false; });
   });
 
