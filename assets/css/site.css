@@ -2022,3 +2022,7 @@ a.chip:hover { border-color: rgba(var(--gold-rgb), .7); }
   .loc-fact { padding: 14px; }
   .loc-fact span { font-size: 14px; }
 }
+@media (max-width: 560px) {
+  .near-chips { gap: 8px; }
+  .near-chips a { padding: 10px 14px; font-size: 13.5px; gap: 8px; }
+}
