@@ -409,7 +409,7 @@
         Email: val('email'),
         Phone: val('phone'),
         Company: val('company'),
-        Service: val('service'),
+        Service: (contactForm.service && contactForm.service.selectedIndex > 0) ? contactForm.service.options[contactForm.service.selectedIndex].text : val('service'),
         Budget: val('budget'),
         Message: val('message'),
         Page: location.href
