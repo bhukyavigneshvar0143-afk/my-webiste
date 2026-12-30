@@ -199,7 +199,8 @@
 
   /* ---------- AI answers (Cloudflare Workers AI via /api/tanjiro), FAQ engine as fallback ---------- */
   var md = function (src) {
-    var t = esc(src).replace(/\r/g, '');
+    var blocks = [];
+    var t = esc(src).replace(/\r/g, '').replace(/```[a-z0-9]*\n?([\s\S]*?)```/gi, function (m, code) { blocks.push(code.replace(/\n$/, '')); return '\n@@CODE' + (blocks.length - 1) + '@@\n'; });
     t = t.replace(/\[([^\]]+)\]\(((?:https?:\/\/|\/|tel:|mailto:)[^)\s]+)\)/g, function (m, label, url) {
       var ext = /^https?:/.test(url) && url.indexOf(location.host) < 0;
       return '<a href="' + url + '"' + (ext ? ' target="_blank" rel="noopener noreferrer"' : '') + '>' + label + '</a>';
@@ -219,7 +220,7 @@
       else if (line.trim()) out.push('<p>' + line + '</p>');
     });
     if (list) out.push(list.ol ? '</ol>' : '</ul>');
-    return out.join('');
+    return out.join('').replace(/<p>@@CODE(\d+)@@<\/p>/g, function (m, i) { return '<pre><code>' + blocks[+i] + '</code></pre>'; });
   };
   var plainText = function (h) { var d = document.createElement('div'); d.innerHTML = h; return (d.textContent || '').trim(); };
   var aiMessages = function () {

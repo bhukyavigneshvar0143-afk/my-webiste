@@ -1,5 +1,5 @@
 // Tanjiro AI: answers any question via Cloudflare Workers AI (binding "AI" in wrangler.toml).
-const MODELS = ['@cf/meta/llama-3.3-70b-instruct-fp8-fast', '@cf/meta/llama-4-scout-17b-16e-instruct'];
+const MODELS = ['@cf/openai/gpt-oss-120b', '@cf/meta/llama-3.3-70b-instruct-fp8-fast', '@cf/meta/llama-4-scout-17b-16e-instruct'];
 const hits = new Map(); // best-effort per-IP rate limit (per isolate)
 
 const SYSTEM = (today, page, lang) => `You are Tanjiro, the AI assistant on the website of United Digital Agency (UDA), a digital marketing agency in Hyderabad, India.
@@ -26,6 +26,17 @@ The visitor is on: ${page}`;
 
 const json = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } });
 
+const pick = (r) => {
+  if (!r) return '';
+  if (typeof r.response === 'string') return r.response;
+  if (r.choices && r.choices[0] && r.choices[0].message) return r.choices[0].message.content || '';
+  if (typeof r.output_text === 'string') return r.output_text;
+  if (Array.isArray(r.output)) {
+    return r.output.filter(o => o.type === 'message').flatMap(o => o.content || []).filter(c => c.type === 'output_text' || c.text).map(c => c.text).join('');
+  }
+  return '';
+};
+
 export async function onRequestPost({ request, env }) {
   try {
     const origin = request.headers.get('origin') || '';
@@ -48,8 +59,10 @@ export async function onRequestPost({ request, env }) {
     let lastErr;
     for (const model of MODELS) {
       try {
-        const r = await env.AI.run(model, { messages, max_tokens: 700, temperature: 0.4 });
-        const text = (r && (r.response || (r.choices && r.choices[0] && r.choices[0].message && r.choices[0].message.content))) || '';
+        const r = model.includes('gpt-oss')
+          ? await env.AI.run(model, { instructions: messages[0].content, input: messages.slice(1), reasoning: { effort: 'low' }, max_output_tokens: 1400 })
+          : await env.AI.run(model, { messages, max_tokens: 700, temperature: 0.4 });
+        const text = pick(r);
         if (String(text).trim()) return json({ reply: String(text).trim(), model });
       } catch (e) { lastErr = e; }
     }

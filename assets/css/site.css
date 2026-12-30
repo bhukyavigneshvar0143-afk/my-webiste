@@ -2182,3 +2182,5 @@ a.chip:hover { border-color: rgba(var(--gold-rgb), .7); }
 .tj-bubble ul, .tj-bubble ol { margin: 4px 0 8px; padding-left: 20px; } .tj-bubble li { margin: 3px 0; }
 .tj-bubble code { font-size: 13px; padding: 1px 5px; border-radius: 5px; background: rgba(var(--wine-rgb), .08); }
 .tj-bot .tj-bubble a { color: var(--accent-ink); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+.tj-bubble pre { margin: 6px 0 8px; padding: 10px 12px; border-radius: 10px; background: #1d0f20; color: #f3e9f4; overflow-x: auto; font-size: 12.5px; line-height: 1.5; }
+.tj-bubble pre code { background: none; padding: 0; color: inherit; }
