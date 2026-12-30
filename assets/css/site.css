@@ -1965,6 +1965,21 @@ a.chip:hover { border-color: rgba(var(--gold-rgb), .7); }
 .kw-chips a { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--surface); font-size: 14px; font-weight: 700; color: var(--ink); transition: background .3s, border-color .3s, transform .3s var(--ease); }
 .kw-chips a:hover { border-color: var(--gold); transform: translateY(-2px); }
 .kw-chips i { color: var(--accent-ink); font-size: 13px; }
+/* gentle floating chips (uses `translate` so the hover lift on `transform` still works) */
+@keyframes kwFloat { 0%,100% { translate: 0 0; } 50% { translate: 0 -6px; } }
+.kw-chips a { animation: kwFloat 3.6s ease-in-out infinite; box-shadow: 0 6px 18px -12px rgba(74,20,80,.35); }
+.kw-chips a:nth-child(2n) { animation-duration: 4.2s; }
+.kw-chips a:nth-child(3n) { animation-duration: 3.2s; }
+.kw-chips a:nth-child(1) { animation-delay: 0s; }
+.kw-chips a:nth-child(2) { animation-delay: -.6s; }
+.kw-chips a:nth-child(3) { animation-delay: -1.2s; }
+.kw-chips a:nth-child(4) { animation-delay: -1.8s; }
+.kw-chips a:nth-child(5) { animation-delay: -2.4s; }
+.kw-chips a:nth-child(6) { animation-delay: -3s; }
+.kw-chips a:nth-child(7) { animation-delay: -.9s; }
+.kw-chips a:nth-child(8) { animation-delay: -2.1s; }
+.kw-chips a:hover { animation-play-state: paused; box-shadow: 0 10px 22px -12px rgba(74,20,80,.5); }
+@media (prefers-reduced-motion: reduce) { .kw-chips a { animation: none; } }
 .loc-marquee { overflow: hidden; padding: 6px 0 4px; }
 .loc-marquee .pf-pill { font-size: 16px; padding: 12px 22px; }
 .loc-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 64px); align-items: start; }
