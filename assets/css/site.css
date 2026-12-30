@@ -2184,3 +2184,4 @@ a.chip:hover { border-color: rgba(var(--gold-rgb), .7); }
 .tj-bot .tj-bubble a { color: var(--accent-ink); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
 .tj-bubble pre { margin: 6px 0 8px; padding: 10px 12px; border-radius: 10px; background: #1d0f20; color: #f3e9f4; overflow-x: auto; font-size: 12.5px; line-height: 1.5; }
 .tj-bubble pre code { background: none; padding: 0; color: inherit; }
+.tj-bubble ul { list-style: disc; } .tj-bubble ol { list-style: decimal; } .tj-bubble li::marker { color: var(--accent-ink); }
