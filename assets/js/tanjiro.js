@@ -202,7 +202,7 @@
   /* ---------- AI answers (Cloudflare Workers AI via /api/tanjiro), FAQ engine as fallback ---------- */
   var md = function (src) {
     var blocks = [];
-    var t = esc(src).replace(/\r/g, '').replace(/```[a-z0-9]*\n?([\s\S]*?)```/gi, function (m, code) { blocks.push(code.replace(/\n$/, '')); return '\n@@CODE' + (blocks.length - 1) + '@@\n'; });
+    var t = esc(src).replace(/&lt;br\s*\/?&gt;/gi, '<br>').replace(/\r/g, '').replace(/```[a-z0-9]*\n?([\s\S]*?)```/gi, function (m, code) { blocks.push(code.replace(/\n$/, '')); return '\n@@CODE' + (blocks.length - 1) + '@@\n'; });
     t = t.replace(/\[([^\]]+)\]\(((?:https?:\/\/|\/|tel:|mailto:)[^)\s]+)\)/g, function (m, label, url) {
       var ext = /^https?:/.test(url) && url.indexOf(location.host) < 0;
       return '<a href="' + url + '"' + (ext ? ' target="_blank" rel="noopener noreferrer"' : '') + '>' + label + '</a>';

@@ -2202,3 +2202,5 @@ a.chip:hover { border-color: rgba(var(--gold-rgb), .7); }
 .tj-table th { background: rgba(var(--wine-rgb), .07); font-weight: 800; white-space: nowrap; }
 .tj-table tr:last-child td { border-bottom: 0; }
 .tj-bubble hr { border: 0; border-top: 1px solid var(--line); margin: 10px 0; }
+.tj-table th, .tj-table td { overflow-wrap: normal; word-break: normal; min-width: 7em; }
+.tj-table td:first-child { font-weight: 700; }
