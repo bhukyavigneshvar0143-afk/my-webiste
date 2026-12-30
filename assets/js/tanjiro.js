@@ -13,7 +13,7 @@
 
   /* ---------- UI text in the three site languages ---------- */
   var TEXT = {
-    en: { title: 'Tanjiro', sub: 'Digital marketing assistant', hello: "Hi! I'm Tanjiro 👋 Ask me anything about digital marketing or our services.", place: 'Type your question…', send: 'Send', open: 'Chat with Tanjiro', close: 'Close chat', clear: 'Start over', teaser: "Hi! I'm Tanjiro. Need help with marketing?", unsure: 'I am not fully sure. Did you mean one of these?', fallback: "I don't have an answer for that yet. Our team can help you directly:", call: 'Call us', contact: 'Contact form', callback: 'Request a call back', cbName: 'Your name', cbPhone: 'Phone number', cbSend: 'Request call back', cbOk: 'Thanks! Our team will call you within 24 hours.', cbFail: 'Sorry, that did not go through. Please call us on ' + PHONE_LABEL + '.', cbAsk: 'Share your name and number and our team will call you back.', cbBad: 'Please enter your name and a valid phone number.', note: '', more: 'Also ask:', tip: 'Ask Tanjiro anything!' },
+    en: { title: 'Tanjiro', sub: 'AI assistant · online', hello: "Hi! I'm Tanjiro 👋 UDA's AI assistant. Ask me anything — marketing, your business, or any other question.", place: 'Type your question…', send: 'Send', open: 'Chat with Tanjiro', close: 'Close chat', clear: 'Start over', teaser: "Hi! I'm Tanjiro. Need help with marketing?", unsure: 'I am not fully sure. Did you mean one of these?', fallback: "I don't have an answer for that yet. Our team can help you directly:", call: 'Call us', contact: 'Contact form', callback: 'Request a call back', cbName: 'Your name', cbPhone: 'Phone number', cbSend: 'Request call back', cbOk: 'Thanks! Our team will call you within 24 hours.', cbFail: 'Sorry, that did not go through. Please call us on ' + PHONE_LABEL + '.', cbAsk: 'Share your name and number and our team will call you back.', cbBad: 'Please enter your name and a valid phone number.', note: '', more: 'Also ask:', tip: 'Ask Tanjiro anything!' },
     te: { title: 'తంజిరో', sub: 'డిజిటల్ మార్కెటింగ్ అసిస్టెంట్', hello: 'హాయ్! నేను తంజిరో 👋 డిజిటల్ మార్కెటింగ్ లేదా మా సేవల గురించి ఏదైనా అడగండి.', place: 'మీ ప్రశ్న టైప్ చేయండి…', send: 'పంపండి', open: 'తంజిరోతో చాట్ చేయండి', close: 'చాట్ మూసివేయండి', clear: 'మళ్లీ ప్రారంభించండి', teaser: 'హాయ్! నేను తంజిరో. మార్కెటింగ్‌లో సహాయం కావాలా?', unsure: 'నాకు పూర్తిగా ఖచ్చితంగా తెలియదు. మీరు వీటిలో ఒకటి అడిగారా?', fallback: 'దీనికి నా దగ్గర ఇంకా సమాధానం లేదు. మా బృందం నేరుగా సహాయం చేస్తుంది:', call: 'కాల్ చేయండి', contact: 'కాంటాక్ట్ ఫారం', callback: 'కాల్ బ్యాక్ కోరండి', cbName: 'మీ పేరు', cbPhone: 'ఫోన్ నంబర్', cbSend: 'కాల్ బ్యాక్ కోరండి', cbOk: 'ధన్యవాదాలు! మా బృందం 24 గంటల్లో మీకు కాల్ చేస్తుంది.', cbFail: 'క్షమించండి, పంపడం కుదరలేదు. దయచేసి ' + PHONE_LABEL + ' కి కాల్ చేయండి.', cbAsk: 'మీ పేరు, నంబర్ ఇవ్వండి — మా బృందం మీకు కాల్ చేస్తుంది.', cbBad: 'దయచేసి మీ పేరు మరియు సరైన ఫోన్ నంబర్ ఇవ్వండి.', note: 'ప్రస్తుతానికి నేను ఆంగ్లంలో సమాధానం ఇస్తాను.', more: 'ఇవి కూడా అడగండి:', tip: 'తంజిరోని ఏదైనా అడగండి!' },
     hi: { title: 'तंजिरो', sub: 'डिजिटल मार्केटिंग असिस्टेंट', hello: 'नमस्ते! मैं तंजिरो हूँ 👋 डिजिटल मार्केटिंग या हमारी सेवाओं के बारे में कुछ भी पूछें।', place: 'अपना सवाल लिखें…', send: 'भेजें', open: 'तंजिरो से चैट करें', close: 'चैट बंद करें', clear: 'फिर से शुरू करें', teaser: 'नमस्ते! मैं तंजिरो हूँ। मार्केटिंग में मदद चाहिए?', unsure: 'मुझे पूरा यक़ीन नहीं है। क्या आप इनमें से कुछ पूछना चाहते थे?', fallback: 'इसका जवाब मेरे पास अभी नहीं है। हमारी टीम सीधे मदद करेगी:', call: 'कॉल करें', contact: 'संपर्क फ़ॉर्म', callback: 'कॉल बैक माँगें', cbName: 'आपका नाम', cbPhone: 'फ़ोन नंबर', cbSend: 'कॉल बैक माँगें', cbOk: 'धन्यवाद! हमारी टीम 24 घंटे में आपको कॉल करेगी।', cbFail: 'माफ़ कीजिए, भेजा नहीं जा सका। कृपया ' + PHONE_LABEL + ' पर कॉल करें।', cbAsk: 'अपना नाम और नंबर दें, हमारी टीम आपको कॉल करेगी।', cbBad: 'कृपया अपना नाम और सही फ़ोन नंबर दें।', note: 'फ़िलहाल मैं अंग्रेज़ी में जवाब देता हूँ।', more: 'यह भी पूछें:', tip: 'तंजिरो से कुछ भी पूछें!' }
   };
@@ -127,7 +127,7 @@
       '<button type="button" class="tj-icon tj-reset" aria-label="' + L.clear + '" title="' + L.clear + '"><i class="fas fa-rotate-left"></i></button>' +
       '<button type="button" class="tj-icon tj-close" aria-label="' + L.close + '"><i class="fas fa-xmark"></i></button></header>' +
       '<div class="tj-log" aria-live="polite"></div>' +
-      '<form class="tj-form" autocomplete="off"><input class="tj-input" type="text" maxlength="300" placeholder="' + L.place + '" aria-label="' + L.place + '"><button class="tj-send" type="submit" aria-label="' + L.send + '"><i class="fas fa-paper-plane"></i></button></form>' +
+      '<form class="tj-form" autocomplete="off"><input class="tj-input" type="text" maxlength="1500" placeholder="' + L.place + '" aria-label="' + L.place + '"><button class="tj-send" type="submit" aria-label="' + L.send + '"><i class="fas fa-paper-plane"></i></button></form>' +
     '</section>';
   document.body.appendChild(root);
 
@@ -197,7 +197,59 @@
     return KB.filter(function (e) { return e.re && e.re.test(n); })[0] || null;
   };
 
+  /* ---------- AI answers (Cloudflare Workers AI via /api/tanjiro), FAQ engine as fallback ---------- */
+  var md = function (src) {
+    var blocks = [];
+    var t = esc(src).replace(/\r/g, '').replace(/```[a-z0-9]*\n?([\s\S]*?)```/gi, function (m, code) { blocks.push(code.replace(/\n$/, '')); return '\n@@CODE' + (blocks.length - 1) + '@@\n'; });
+    t = t.replace(/\[([^\]]+)\]\(((?:https?:\/\/|\/|tel:|mailto:)[^)\s]+)\)/g, function (m, label, url) {
+      var ext = /^https?:/.test(url) && url.indexOf(location.host) < 0;
+      return '<a href="' + url + '"' + (ext ? ' target="_blank" rel="noopener noreferrer"' : '') + '>' + label + '</a>';
+    });
+    t = t.replace(/\*\*([^*\n]+)\*\*/g, '<b>$1</b>').replace(/`([^`\n]+)`/g, '<code>$1</code>');
+    var out = [], list = null;
+    t.split('\n').forEach(function (line) {
+      var li = line.match(/^\s*(?:[-*\u2022]|\d+[.)])\s+(.*)$/);
+      var ol = /^\s*\d+[.)]\s/.test(line);
+      if (li) {
+        if (!list || list.ol !== ol) { if (list) out.push(list.ol ? '</ol>' : '</ul>'); list = { ol: ol }; out.push(ol ? '<ol>' : '<ul>'); }
+        out.push('<li>' + li[1] + '</li>'); return;
+      }
+      if (list) { out.push(list.ol ? '</ol>' : '</ul>'); list = null; }
+      var h = line.match(/^#{1,6}\s+(.*)$/);
+      if (h) out.push('<p><b>' + h[1] + '</b></p>');
+      else if (line.trim()) out.push('<p>' + line + '</p>');
+    });
+    if (list) out.push(list.ol ? '</ol>' : '</ul>');
+    return out.join('').replace(/<p>@@CODE(\d+)@@<\/p>/g, function (m, i) { return '<pre><code>' + blocks[+i] + '</code></pre>'; });
+  };
+  var plainText = function (h) { var d = document.createElement('div'); d.innerHTML = h; return (d.textContent || '').trim(); };
+  var aiMessages = function () {
+    return history.filter(function (m) { return m.text && (m.who === 'me' || m.ai); }).slice(-10)
+      .map(function (m) { return { role: m.who === 'me' ? 'user' : 'assistant', content: m.who === 'me' ? m.text : (m.raw || plainText(m.text)) }; });
+  };
+  var aiAnswer = function (text) {
+    var t = typing(), done = false;
+    var ctrl = window.AbortController ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 25000);
+    fetch('/api/tanjiro', { method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: ctrl ? ctrl.signal : undefined,
+      body: JSON.stringify({ messages: aiMessages(), lang: lang, page: document.title + ' (' + location.pathname + ')' }) })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (d) {
+        if (!d || !d.reply) throw new Error('empty');
+        done = true; clearTimeout(timer); t.remove();
+        var firstAi = !history.some(function (h) { return h.ai; });
+        push({ who: 'bot', ai: true, raw: d.reply, text: md(d.reply), chips: firstAi ? [L.callback] : [] });
+        if (window.gtag) gtag('event', 'tanjiro_ai_answer');
+      })
+      .catch(function () { if (done) return; clearTimeout(timer); t.remove(); kbAnswer(text); });
+  };
   var answer = function (text) {
+    var cb = search(text)[0];
+    if (cb && cb.e.id === 'callback' && cb.s >= 0.6) return botSay({ who: 'bot', text: L.cbAsk, form: true });
+    aiAnswer(text);
+  };
+
+  var kbAnswer = function (text) {
     var st = smallTalk(text);
     if (st) return botSay({ who: 'bot', text: st.a, links: st.l || [], chips: related(st), chipsLabel: related(st).length ? L.more : '' });
     // Longer messages are real questions: don't let a greeting phrase inside them win
