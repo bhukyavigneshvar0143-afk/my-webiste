@@ -19,7 +19,7 @@
   };
   var L = TEXT[lang] || TEXT.en;
   // Mascot image: replace assets/img/tanjiro.svg (or set window.TANJIRO_IMG) to change the character
-  var IMG = window.TANJIRO_IMG || 'assets/img/tanjiro.svg';
+  var IMG = window.TANJIRO_IMG || 'https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=200&h=200&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.36&fp-z=1.15&q=80&fm=jpg';
 
   /* ---------- Text normalisation ---------- */
   var PHRASES = [

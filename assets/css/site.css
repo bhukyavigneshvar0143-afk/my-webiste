@@ -2204,3 +2204,7 @@ a.chip:hover { border-color: rgba(var(--gold-rgb), .7); }
 .tj-bubble hr { border: 0; border-top: 1px solid var(--line); margin: 10px 0; }
 .tj-table th, .tj-table td { overflow-wrap: normal; word-break: normal; min-width: 7em; }
 .tj-table td:first-child { font-weight: 700; }
+/* Tanjiro photo avatar (real robot photo, no person) */
+.tj-mascot, .tj-av, img[src*="photo-1485827404703"] { object-fit: cover; border-radius: 50%; background: #f1ecf2; }
+.tj-mascot { border: 3px solid #fff; box-shadow: 0 10px 24px -8px rgba(var(--wine-rgb), .6); filter: none; }
+.tj-av { border: 2px solid rgba(255,255,255,.85); }
