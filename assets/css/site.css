@@ -2196,3 +2196,9 @@ a.chip:hover { border-color: rgba(var(--gold-rgb), .7); }
 .tj-copy { align-self: flex-start; margin-top: 4px; width: 28px; height: 26px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--muted); font-size: 12px; cursor: pointer; opacity: .75; transition: opacity .2s, color .2s; }
 .tj-copy:hover { opacity: 1; color: var(--accent-ink); }
 .tj-bubble i { font-style: italic; }
+.tj-table { overflow-x: auto; margin: 6px 0 10px; border: 1px solid var(--line); border-radius: 10px; }
+.tj-table table { border-collapse: collapse; font-size: 12.5px; min-width: 100%; }
+.tj-table th, .tj-table td { padding: 6px 8px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.tj-table th { background: rgba(var(--wine-rgb), .07); font-weight: 800; white-space: nowrap; }
+.tj-table tr:last-child td { border-bottom: 0; }
+.tj-bubble hr { border: 0; border-top: 1px solid var(--line); margin: 10px 0; }

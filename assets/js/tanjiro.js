@@ -208,8 +208,18 @@
       return '<a href="' + url + '"' + (ext ? ' target="_blank" rel="noopener noreferrer"' : '') + '>' + label + '</a>';
     });
     t = t.replace(/\*\*([^*\n]+)\*\*/g, '<b>$1</b>').replace(/(^|[\s(])\*([^*\n]+)\*(?=[\s.,;:!?)]|$)/gm, '$1<i>$2</i>').replace(/`([^`\n]+)`/g, '<code>$1</code>');
-    var out = [], list = null;
+    var out = [], list = null, table = null;
+    var cells = function (line) { return line.trim().replace(/^\|/, '').replace(/\|$/, '').split('|').map(function (c) { return c.trim(); }); };
+    var endTable = function () { if (table) { out.push('<div class="tj-table"><table>' + table.join('') + '</tbody></table></div>'); table = null; } };
     t.split('\n').forEach(function (line) {
+      if (/^\s*\|.*\|\s*$/.test(line)) {
+        if (list) { out.push(list.ol ? '</ol>' : '</ul>'); list = null; }
+        if (/^\s*\|?\s*:?-{2,}/.test(line.replace(/\|/g, '|'))) return;
+        if (!table) { table = ['<thead><tr>' + cells(line).map(function (c) { return '<th>' + c + '</th>'; }).join('') + '</tr></thead><tbody>']; return; }
+        table.push('<tr>' + cells(line).map(function (c) { return '<td>' + c + '</td>'; }).join('') + '</tr>'); return;
+      }
+      endTable();
+      if (/^\s*(-{3,}|\*{3,}|_{3,})\s*$/.test(line)) { if (list) { out.push(list.ol ? '</ol>' : '</ul>'); list = null; } out.push('<hr>'); return; }
       var li = line.match(/^\s*(?:[-*\u2022]|\d+[.)])\s+(.*)$/);
       var ol = /^\s*\d+[.)]\s/.test(line);
       if (li) {
@@ -222,6 +232,7 @@
       else if (line.trim()) out.push('<p>' + line + '</p>');
     });
     if (list) out.push(list.ol ? '</ol>' : '</ul>');
+    endTable();
     return out.join('').replace(/<p>@@CODE(\d+)@@<\/p>/g, function (m, i) { return '<pre><code>' + blocks[+i] + '</code></pre>'; });
   };
   var plainText = function (h) { var d = document.createElement('div'); d.innerHTML = h; return (d.textContent || '').trim(); };
