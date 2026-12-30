@@ -2146,3 +2146,18 @@ a.chip:hover { border-color: rgba(var(--gold-rgb), .7); }
   .gj-card-in { transform: none !important; opacity: 1 !important; transition: none; }
   .gj-floor, .gj-aurora i { animation: none; }
 }
+
+/* ---------- 3D icon tiles (Fluent 3D emoji, MIT) ---------- */
+.i3d { background: linear-gradient(160deg, #ffffff 0%, #f6f0f7 100%) !important; color: var(--plum) !important; border: 1px solid rgba(255,255,255,.95);
+  box-shadow: 0 12px 26px -12px rgba(40,10,45,.55), 0 2px 6px -2px rgba(40,10,45,.18), inset 0 1px 0 #fff !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; overflow: visible; }
+.i3d img { width: 68%; height: 68%; object-fit: contain; filter: drop-shadow(0 4px 5px rgba(30,10,35,.22)); transition: transform .45s var(--ease); }
+.i3d::before, .i3d::after { display: none !important; }
+:is(.ph-card, .gec-card, .lsvc, .fan-card, .gj-card):hover .i3d img { transform: translateY(-2px) scale(1.08) rotate(-4deg); }
+.gec-card-icon.i3d { width: 58px; height: 58px; border-radius: 18px; }
+.fan-ic.i3d { width: 68px; height: 68px; border-radius: 22px; }
+.gj-win .gj-ic.i3d { background: linear-gradient(135deg, #fff6e6, #f3d9a6) !important; }
+.i3d-brand i { font-size: 22px; }
+.ph-badge.i3d-brand i, .lsvc-photo .i3d-brand i { font-size: 20px; }
+.b-whatsapp i { color: #25d366; } .b-youtube i { color: #ff0000; } .b-meta i { color: #0866ff; }
+.b-linkedin i, .b-linkedin-in i { color: #0a66c2; } .b-google i { color: #4285f4; }
+[data-theme="dark"] .i3d { border-color: rgba(255,255,255,.6); }
