@@ -124,10 +124,11 @@
     '<button type="button" class="tj-launch" aria-expanded="false" aria-controls="tjPanel" aria-label="' + L.open + '"><span class="tj-bob" aria-hidden="true"><img class="tj-mascot" src="' + IMG + '" alt="" width="54" height="54" draggable="false"></span><i class="fas fa-xmark tj-x" aria-hidden="true"></i><span class="tj-tip" aria-hidden="true">' + L.tip + '</span></button>' +
     '<section class="tj-panel" id="tjPanel" role="dialog" aria-label="' + L.title + '" aria-modal="false">' +
       '<header class="tj-head"><img class="tj-av" src="' + IMG + '" alt="" width="40" height="40"><div><b>' + L.title + '</b><small><i class="tj-dot"></i>' + L.sub + '</small></div>' +
+      '<button type="button" class="tj-icon tj-expand" aria-label="Expand chat" title="Expand"><i class="fas fa-up-right-and-down-left-from-center"></i></button>' +
       '<button type="button" class="tj-icon tj-reset" aria-label="' + L.clear + '" title="' + L.clear + '"><i class="fas fa-rotate-left"></i></button>' +
       '<button type="button" class="tj-icon tj-close" aria-label="' + L.close + '"><i class="fas fa-xmark"></i></button></header>' +
       '<div class="tj-log" aria-live="polite"></div>' +
-      '<form class="tj-form" autocomplete="off"><input class="tj-input" type="text" maxlength="1500" placeholder="' + L.place + '" aria-label="' + L.place + '"><button class="tj-send" type="submit" aria-label="' + L.send + '"><i class="fas fa-paper-plane"></i></button></form>' +
+      '<form class="tj-form" autocomplete="off"><input class="tj-input" type="text" maxlength="2000" placeholder="' + L.place + '" aria-label="' + L.place + '"><button class="tj-send" type="submit" aria-label="' + L.send + '"><i class="fas fa-paper-plane"></i></button></form>' +
     '</section>';
   document.body.appendChild(root);
 
@@ -147,6 +148,7 @@
     var row = document.createElement('div');
     row.className = 'tj-msg ' + (m.who === 'me' ? 'tj-me' : 'tj-bot') + (animate ? ' tj-in' : '');
     var html = '<div class="tj-bubble">' + (m.who === 'me' ? esc(m.text) : m.text) + '</div>';
+    if (m.ai) html += '<button type="button" class="tj-copy" aria-label="Copy answer" title="Copy"><i class="far fa-copy"></i></button>';
     if (m.links && m.links.length) {
       html += '<div class="tj-links">' + m.links.map(function (l) {
         var ext = /^(tel:|mailto:|https?:)/.test(l[1]);
@@ -205,7 +207,7 @@
       var ext = /^https?:/.test(url) && url.indexOf(location.host) < 0;
       return '<a href="' + url + '"' + (ext ? ' target="_blank" rel="noopener noreferrer"' : '') + '>' + label + '</a>';
     });
-    t = t.replace(/\*\*([^*\n]+)\*\*/g, '<b>$1</b>').replace(/`([^`\n]+)`/g, '<code>$1</code>');
+    t = t.replace(/\*\*([^*\n]+)\*\*/g, '<b>$1</b>').replace(/(^|[\s(])\*([^*\n]+)\*(?=[\s.,;:!?)]|$)/gm, '$1<i>$2</i>').replace(/`([^`\n]+)`/g, '<code>$1</code>');
     var out = [], list = null;
     t.split('\n').forEach(function (line) {
       var li = line.match(/^\s*(?:[-*\u2022]|\d+[.)])\s+(.*)$/);
@@ -224,24 +226,56 @@
   };
   var plainText = function (h) { var d = document.createElement('div'); d.innerHTML = h; return (d.textContent || '').trim(); };
   var aiMessages = function () {
-    return history.filter(function (m) { return m.text && (m.who === 'me' || m.ai); }).slice(-10)
+    return history.filter(function (m) { return m.text && (m.who === 'me' || m.ai); }).slice(-20)
       .map(function (m) { return { role: m.who === 'me' ? 'user' : 'assistant', content: m.who === 'me' ? m.text : (m.raw || plainText(m.text)) }; });
   };
   var aiAnswer = function (text) {
-    var t = typing(), done = false;
+    var t = typing(), row = null, bubble = null, acc = '', model = '', finished = false, frame = 0;
     var ctrl = window.AbortController ? new AbortController() : null;
-    var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 25000);
+    var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 60000);
+    var paint = function () {
+      frame = 0;
+      if (!row) { t.remove(); row = document.createElement('div'); row.className = 'tj-msg tj-bot tj-in tj-streaming'; row.innerHTML = '<div class="tj-bubble"></div>'; log.appendChild(row); bubble = row.firstChild; }
+      var caret = '<span class="tj-caret" aria-hidden="true"></span>', h = md(acc);
+      bubble.innerHTML = /<\/(p|li)>(<\/(ul|ol)>)?$/.test(h) ? h.replace(/(<\/(?:p|li)>)((?:<\/(?:ul|ol)>)?)$/, caret + '$1$2') : h + caret;
+      var nearEnd = log.scrollHeight - log.scrollTop - log.clientHeight < 140;
+      if (nearEnd) scroll();
+    };
+    var finish = function () {
+      if (finished) return; finished = true; clearTimeout(timer);
+      if (!acc.trim()) { if (row) row.remove(); t.remove(); return kbAnswer(text); }
+      if (row) row.remove(); t.remove();
+      var firstAi = !history.some(function (h) { return h.ai; });
+      push({ who: 'bot', ai: true, raw: acc, text: md(acc), chips: firstAi ? [L.callback] : [] });
+      if (window.gtag) gtag('event', 'tanjiro_ai_answer', { model: model });
+    };
     fetch('/api/tanjiro', { method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: ctrl ? ctrl.signal : undefined,
-      body: JSON.stringify({ messages: aiMessages(), lang: lang, page: document.title + ' (' + location.pathname + ')' }) })
-      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-      .then(function (d) {
-        if (!d || !d.reply) throw new Error('empty');
-        done = true; clearTimeout(timer); t.remove();
-        var firstAi = !history.some(function (h) { return h.ai; });
-        push({ who: 'bot', ai: true, raw: d.reply, text: md(d.reply), chips: firstAi ? [L.callback] : [] });
-        if (window.gtag) gtag('event', 'tanjiro_ai_answer');
+      body: JSON.stringify({ stream: true, messages: aiMessages(), lang: lang, page: document.title + ' (' + location.pathname + ')' }) })
+      .then(function (r) {
+        if (!r.ok) throw new Error(r.status);
+        var ct = r.headers.get('content-type') || '';
+        if (ct.indexOf('event-stream') < 0 || !r.body || !r.body.getReader) {
+          return r.json().then(function (d) { acc = (d && d.reply) || ''; finish(); });
+        }
+        var reader = r.body.getReader(), dec = new TextDecoder(), buf = '';
+        var pump = function () {
+          return reader.read().then(function (res) {
+            if (res.done) return finish();
+            buf += dec.decode(res.value, { stream: true });
+            var i;
+            while ((i = buf.indexOf('\n\n')) >= 0) {
+              var ev = buf.slice(0, i).trim(); buf = buf.slice(i + 2);
+              if (ev.indexOf('data:') !== 0) continue;
+              var data = ev.slice(5).trim();
+              if (data === '[DONE]') return finish();
+              try { var j = JSON.parse(data); if (j.model) model = j.model; if (j.t) { acc += j.t; if (!frame) frame = requestAnimationFrame(paint); } } catch (e) {}
+            }
+            return pump();
+          });
+        };
+        return pump();
       })
-      .catch(function () { if (done) return; clearTimeout(timer); t.remove(); kbAnswer(text); });
+      .catch(function () { if (acc.trim()) return finish(); if (finished) return; finished = true; clearTimeout(timer); if (row) row.remove(); t.remove(); kbAnswer(text); });
   };
   var answer = function (text) {
     var cb = search(text)[0];
@@ -305,6 +339,12 @@
   });
 
   log.addEventListener('click', function (ev) {
+    var cp = ev.target.closest('.tj-copy');
+    if (cp) {
+      var txt = cp.parentNode.querySelector('.tj-bubble').innerText;
+      if (navigator.clipboard) navigator.clipboard.writeText(txt).then(function () { cp.innerHTML = '<i class="fas fa-check"></i>'; setTimeout(function () { cp.innerHTML = '<i class="far fa-copy"></i>'; }, 1500); });
+      return;
+    }
     var c = ev.target.closest('.tj-chip');
     if (c) ask(c.getAttribute('data-q'));
   });
@@ -334,6 +374,14 @@
   if (history.length) greeted = true;
 
   launch.addEventListener('click', function () { setOpen(!root.classList.contains('tj-open')); });
+  root.querySelector('.tj-expand').addEventListener('click', function () {
+    var big = root.classList.toggle('tj-big');
+    this.innerHTML = big ? '<i class="fas fa-down-left-and-up-right-to-center"></i>' : '<i class="fas fa-up-right-and-down-left-from-center"></i>';
+    this.setAttribute('aria-label', big ? 'Shrink chat' : 'Expand chat');
+    try { sessionStorage.setItem('tjBig', big ? '1' : '0'); } catch (e) {}
+    scroll();
+  });
+  try { if (sessionStorage.getItem('tjBig') === '1') root.querySelector('.tj-expand').click(); } catch (e) {}
   root.querySelector('.tj-close').addEventListener('click', function () { setOpen(false); launch.focus(); });
   root.querySelector('.tj-reset').addEventListener('click', function () {
     history = []; save(); log.innerHTML = ''; push({ who: 'bot', text: L.hello, chips: starters() });

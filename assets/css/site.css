@@ -2185,3 +2185,14 @@ a.chip:hover { border-color: rgba(var(--gold-rgb), .7); }
 .tj-bubble pre { margin: 6px 0 8px; padding: 10px 12px; border-radius: 10px; background: #1d0f20; color: #f3e9f4; overflow-x: auto; font-size: 12.5px; line-height: 1.5; }
 .tj-bubble pre code { background: none; padding: 0; color: inherit; }
 .tj-bubble ul { list-style: disc; } .tj-bubble ol { list-style: decimal; } .tj-bubble li::marker { color: var(--accent-ink); }
+/* Tanjiro: expanded mode, streaming caret, copy */
+@media (min-width: 761px) {
+  .tj-big .tj-panel { width: min(760px, calc(100vw - 48px)); height: min(820px, calc(100vh - 120px)); }
+  .tj-big .tj-bubble { font-size: 15px; }
+}
+.tj-caret { display: inline-block; width: 7px; height: 15px; margin-left: 2px; vertical-align: -2px; border-radius: 2px; background: var(--accent-ink); animation: tjCaret 1s steps(2) infinite; }
+@keyframes tjCaret { 50% { opacity: 0; } }
+.tj-bot { position: relative; }
+.tj-copy { align-self: flex-start; margin-top: 4px; width: 28px; height: 26px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--muted); font-size: 12px; cursor: pointer; opacity: .75; transition: opacity .2s, color .2s; }
+.tj-copy:hover { opacity: 1; color: var(--accent-ink); }
+.tj-bubble i { font-style: italic; }
